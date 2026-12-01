@@ -21,7 +21,7 @@ Educational resources for teachers, students, and researchers using AI to suppor
 
 ### Boundaries for AI editing and detection tools
 
-[speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw) and [academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) provide editorial suggestions, not fact-checking or academic integrity certification. Authors should review each suggestion and verify that meaning, data, equations, citations, and evidence strength are preserved. [GPTZero](https://gptzero.me/) detection results are advisory and may be wrong; scores alone cannot establish authorship, misconduct, or submission compliance. Reducing detection scores should not be a revision objective. Check upload permissions and privacy policies before use.
+AI editing suggestions cannot replace fact-checking. Authors must verify that meaning, data, equations, citations, and evidence strength are preserved. AI detection results may be wrong; scores alone cannot establish authorship, misconduct, or submission compliance. Reducing detection scores should not be a revision objective. Check upload permissions and privacy policies before use.
 
 **Before submission, ask yourself: Have I read, understood, verified, and taken responsibility for every research claim?**
 
@@ -35,6 +35,16 @@ Educational resources for teachers, students, and researchers using AI to suppor
 |---|---|
 | [Overleaf Web MCP](tutorials/overleaf-mcp/README.md) | Installation and usage tutorial for connecting AI agents to Overleaf. |
 | [Agent installation guide](AGENTS.md) | Instructions for agent-assisted tool installation. |
+
+## Resources
+
+Third-party resources for independent exploration. Tutorials and validation are not yet available.
+
+| Resource | Purpose |
+|---|---|
+| [speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw) | Traditional Chinese and Taiwanese usage editing. |
+| [academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) | Academic English editing. |
+| [GPTZero](https://gptzero.me/) | AI-text detection; results are advisory only. |
 
 ## Stay connected
 
