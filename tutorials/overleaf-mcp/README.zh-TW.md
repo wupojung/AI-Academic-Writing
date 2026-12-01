@@ -86,9 +86,9 @@ command -v node
 
 ## 4. 開啟瀏覽器登入 Overleaf
 
-**Windows（命令提示字元 CMD，使用者手動操作）**
+**Windows（CMD 或 PowerShell，使用者手動操作）**
 
-按 `Win + R`，輸入 `cmd` 並按 Enter。使用一般使用者身分執行下列指令，不要讓 Agent 在背景執行登入。
+按 `Win + R`，輸入 `cmd` 並按 Enter，或自行開啟 PowerShell。使用一般使用者身分執行下列指令，不要讓 Agent 在背景執行登入。
 
 ```powershell
 npx.cmd overleaf-web-mcp login
@@ -124,6 +124,12 @@ macOS/Linux 使用相同指令但省略 .cmd。必須確認認證有效且專案
 登入後務必執行 `auth_status` 與 `list_projects`，確認看得到**原本帳號的專案**；如果專案不見或清單異常，先核對登入的是不是同一個帳號，**不要急著進行同步**。不要將密碼提供給 AI Agent，也不要繞過 Google 的瀏覽器安全警示。公用／還原電腦使用結束後，應依上游支援的方式清除這次 MCP 登入工作階段。
 
 登入成功後，瀏覽器的日常登入狀態不一定等同於 MCP 的專用 Session。原作者文件說明 Session 可能因閒置而過期，需要重新登入。若收到 `AUTH_EXPIRED`，重新執行上面的 `login`，再重啟 MCP Client 並驗證。
+
+### 已知問題：Agent 啟動登入與重複鎖定
+
+Windows 教室實測中，Antigravity Agent 啟動 Chrome 程序後未可靠顯示登入視窗，停止 Agent 後仍有登入鎖殘留；重新命名舊鎖後再次由 Agent 啟動，又建立了新的 chrome-profile.lock。手動執行則能開啟可見瀏覽器，完整認證仍待驗證。
+
+**禁止 Agent 自行執行登入命令**，包含背景任務、Agent 終端工具、分離程序及 MCP 登入工具。即使清理舊鎖，也不得再次由 Agent 啟動。使用者必須自行開啟 CMD 或 PowerShell（macOS/Linux 使用 Terminal），執行第 4 節登入指令，再通知 Agent 驗證。這是標準流程，不是備用方案。正常登入期間建立鎖是正常現象，不得移動使用中的鎖。
 
 ### 殘留登入鎖（Windows）
 
