@@ -6,7 +6,7 @@
 
 > **Goal:** Install Node.js and Overleaf Web MCP on Windows, macOS, or Linux, connect an AI client such as Codex, Claude Code, or Antigravity, and verify read-only access before deciding whether to synchronize a local LaTeX project.
 
-**Agent-assisted setup:** Give this lesson's [AGENTS.md](AGENTS.md) to an AI agent with local terminal access. Ask it to install Overleaf MCP, guide you to run sign-in manually in an external terminal, and then ask which AI clients to configure.
+**Agent-assisted setup:** Give this lesson's [AGENTS.md](AGENTS.md) to an AI agent with local terminal access. Ask it to install Overleaf MCP, guide you to run sign-in manually in a visible terminal, and then ask which AI clients to configure.
 
 ## 1. Understanding MCP and the upstream tool
 
@@ -88,7 +88,7 @@ Use the actual executable path in client configuration. On Apple Silicon it migh
 
 **Windows (CMD or PowerShell, user-operated)**
 
-Press `Win + R`, type `cmd`, and press Enter, or open PowerShell yourself. Run the following command yourself under your normal OS account. Do not let the agent launch login in a background task.
+External terminal (recommended): Press `Win + R`, type `cmd`, and press Enter, or open PowerShell yourself. Run the following command yourself under your normal OS account. Do not let the agent launch login in a background task.
 
 ```powershell
 npx.cmd overleaf-web-mcp login
@@ -109,7 +109,7 @@ npx.cmd overleaf-web-mcp call auth_status
 npx.cmd overleaf-web-mcp projects list
 ```
 
-On macOS/Linux omit .cmd. Require valid authentication and a project list consistent with the expected account. A running background task does not establish browser visibility or successful login. The agent must not launch login itself. Notify it after manual sign-in so it can verify authentication. Classroom testing confirmed manual browser launch, but completed authentication remains unverified. For sign_in_in_progress, finish or close the existing sign-in window before retrying.
+On macOS/Linux omit .cmd. Require valid authentication and a project list consistent with the expected account. A running background task does not establish browser visibility or successful login. The agent must not launch login itself. Notify it after manual sign-in so it can verify authentication. On 2026-12-01 the instructor reported successful Windows Antigravity setup through workspace connection; independent execution logs are not available. For sign_in_in_progress, finish or close the existing sign-in window before retrying.
 
 Complete email/password, SSO, or MFA yourself in the dedicated browser window. Never send credentials, cookies, or session data to an AI chat.
 
@@ -127,9 +127,9 @@ Your everyday browser session may differ from the MCP session. The upstream docu
 
 ### Known issue: agent-launched login and recurring profile locks
 
-Windows classroom testing with Antigravity found that agent-launched Chrome processes did not reliably display a sign-in window. Cancelling the agent left a lock, and another agent attempt recreated chrome-profile.lock after the old lock was renamed. Manual launch opened a visible browser; completed authentication remains unverified.
+Windows classroom testing with Antigravity found that agent-launched Chrome processes did not reliably display a sign-in window. Cancelling the agent left a lock, and another agent attempt recreated chrome-profile.lock after the old lock was renamed. Manual launch opened a visible browser. The instructor subsequently reported successful setup through workspace connection on 2026-12-01.
 
-**Agents must never launch login**, including via background tasks, agent shell tools, detached processes, or MCP sign-in tools. Do not retry agent-launched login after lock recovery. Users must open CMD or PowerShell themselves (Terminal on macOS/Linux), run the section 4 command, and notify the agent for verification. This is the standard workflow, not a fallback. A lock during active login is normal; never move an active lock.
+**Agents must never launch login**, including via background tasks, agent shell tools, detached processes, or MCP sign-in tools. Do not retry agent-launched login after lock recovery. External CMD or PowerShell is recommended (Terminal on macOS/Linux). Alternatively, after installation, fully close and restart Antigravity, open its visible integrated terminal, and personally type the section 4 command. This alternative was reported successful by the instructor; restarting may refresh inherited PATH/environment variables, but the precise cause was not isolated. Notify the agent after login. If the integrated terminal fails, use an external terminal. A lock during active login is normal; never move an active lock.
 
 ### Stale login lock (Windows)
 
