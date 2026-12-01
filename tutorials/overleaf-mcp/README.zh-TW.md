@@ -111,7 +111,7 @@ npx.cmd overleaf-web-mcp call auth_status
 npx.cmd overleaf-web-mcp projects list
 ```
 
-macOS/Linux 使用相同指令但省略 .cmd。必須確認認證有效且專案清單符合預期帳號。背景任務執行中不代表瀏覽器可見或登入成功。Agent 不得自行啟動登入；使用者完成手動登入後通知 Agent 繼續驗證。教室實測手動開啟瀏覽器成功，但完整認證尚待驗證。遇到 sign_in_in_progress 時先完成或關閉既有登入視窗，不要重複啟動。
+macOS/Linux 使用相同指令但省略 .cmd。必須確認認證有效且專案清單符合預期帳號。背景任務執行中不代表瀏覽器可見或登入成功。Agent 不得自行啟動登入；使用者完成手動登入後通知 Agent 繼續驗證。2026-12-01 教師回報 Windows Antigravity 安裝至工作區連動操作正常；尚未取得獨立執行日誌。遇到 sign_in_in_progress 時先完成或關閉既有登入視窗，不要重複啟動。
 
 程式會開啟專用瀏覽器視窗。請**本人**完成電子郵件／密碼登入、SSO 或 MFA（依帳號設定）。不要把密碼輸入聊天視窗，也不要將 Session/Cookie 分享給任何人。
 
@@ -129,9 +129,9 @@ macOS/Linux 使用相同指令但省略 .cmd。必須確認認證有效且專案
 
 ### 已知問題：Agent 啟動登入與重複鎖定
 
-Windows 教室實測中，Antigravity Agent 啟動 Chrome 程序後未可靠顯示登入視窗，停止 Agent 後仍有登入鎖殘留；重新命名舊鎖後再次由 Agent 啟動，又建立了新的 chrome-profile.lock。手動執行則能開啟可見瀏覽器，完整認證仍待驗證。
+Windows 教室實測中，Antigravity Agent 啟動 Chrome 程序後未可靠顯示登入視窗，停止 Agent 後仍有登入鎖殘留；重新命名舊鎖後再次由 Agent 啟動，又建立了新的 chrome-profile.lock。手動執行則能開啟可見瀏覽器；2026-12-01 教師後續回報安裝至工作區連動正常。
 
-**禁止 Agent 自行執行登入命令**，包含背景任務、Agent 終端工具、分離程序及 MCP 登入工具。即使清理舊鎖，也不得再次由 Agent 啟動。使用者必須自行開啟 CMD 或 PowerShell（macOS/Linux 使用 Terminal），執行第 4 節登入指令，再通知 Agent 驗證。這是標準流程，不是備用方案。正常登入期間建立鎖是正常現象，不得移動使用中的鎖。
+**禁止 Agent 自行執行登入命令**，包含背景任務、Agent 終端工具、分離程序及 MCP 登入工具。即使清理舊鎖，也不得再次由 Agent 啟動。建議使用者自行開啟外部 CMD 或 PowerShell（macOS/Linux 使用 Terminal）。也可在安裝完成後完全關閉並重新啟動 Antigravity，再開啟其內建可見 Terminal，由本人手動輸入第 4 節登入指令。教師已回報此方式實測成功；重啟可能更新繼承的 PATH 與環境變數，但尚未單獨確認原因。若內建終端機失敗，改用外部終端機。登入完成後通知 Agent 驗證。正常登入期間建立鎖是正常現象，不得移動使用中的鎖。
 
 ### 殘留登入鎖（Windows）
 
