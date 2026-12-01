@@ -84,9 +84,28 @@ Use the actual executable path in client configuration. On Apple Silicon it migh
 
 ## 4. Sign in through the browser
 
-```sh
-overleaf-web-mcp login
+**Windows (PowerShell / CMD)**
+
+```powershell
+npx.cmd overleaf-web-mcp login
 ```
+
+**macOS / Linux**
+
+```sh
+npx overleaf-web-mcp login
+```
+
+Classroom testing found that PowerShell may block npm.ps1 / npx.ps1. Use npm.cmd / npx.cmd on Windows (or the installed overleaf-web-mcp.cmd shim). Do not change Execution Policy. Use npm.cmd for the npm commands in sections 2 and 3 on Windows as well.
+
+After signing in, verify on Windows:
+
+```powershell
+npx.cmd overleaf-web-mcp call auth_status
+npx.cmd overleaf-web-mcp projects list
+```
+
+On macOS/Linux omit .cmd. Require valid authentication and a project list consistent with the expected account. A running background task does not establish browser visibility or successful login. If the agent cannot open a visible browser, cancel its own login task and run the login command in an external interactive terminal under the same OS account. For sign_in_in_progress, finish or close the existing sign-in window before retrying.
 
 Complete email/password, SSO, or MFA yourself in the dedicated browser window. Never send credentials, cookies, or session data to an AI chat.
 
@@ -185,7 +204,9 @@ Exclude `.git/`, credentials, sessions, API keys, temporary build files, and unn
 
 | Symptom | Action |
 | --- | --- |
-| `AUTH_EXPIRED` | Run `overleaf-web-mcp login` again |
+| `AUTH_EXPIRED` | Follow section 4 and verify authentication |
+| `sign_in_in_progress` | Finish or close the existing sign-in window |
+| PowerShell PSSecurityException | Use npm.cmd / npx.cmd; do not change Execution Policy |
 | CLI not found | Check global installation, PATH, and executable location |
 | Node.js `dyld` error | Repair Homebrew Node.js dependencies first |
 | IDE cannot find MCP | Check schema, absolute path, and restart the IDE |
