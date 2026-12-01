@@ -92,6 +92,16 @@ overleaf-web-mcp login
 
 程式會開啟專用瀏覽器視窗。請**本人**完成電子郵件／密碼登入、SSO 或 MFA（依帳號設定）。不要把密碼輸入聊天視窗，也不要將 Session/Cookie 分享給任何人。
 
+### 教室測試建議：先準備 Overleaf 專用密碼
+
+**如果平常使用「透過 Google 登入」，建議在執行 MCP 登入前，先確認原有 Overleaf 帳號可以用電子郵件及密碼登入。** `overleaf-web-mcp login` 會啟動獨立的瀏覽器設定檔（Browser Profile），因此 Google OAuth／SSO 的行為可能與平常使用的瀏覽器不同。教室測試曾遇到 Google 登入後無法取得預期專案的情況，但這是**實際測試發現的相容性問題，不代表 Google 登入在所有環境都不能使用**；原作者仍支援一般瀏覽器登入流程，包括 SSO。
+
+建議先在**平常使用的瀏覽器**登入你原本的 Overleaf 帳號，確認帳號設定及主要電子郵件；若尚未設定 Overleaf 專用密碼，可以使用官方的 [Overleaf 重設密碼頁面](https://www.overleaf.com/user/password/reset)，為**同一個 Overleaf 帳號**設定或重設密碼。接著在 MCP 開啟的瀏覽器中，使用 Overleaf 的主要電子郵件與**Overleaf 專用密碼**登入。
+
+**不需要修改 Google 帳號密碼，也不要為了解決登入問題而重新註冊另一個 Overleaf 帳號。** 如果是學校管理的機構帳號，可能不允許使用電子郵件密碼登入，請依學校提供的 SSO 方式處理。
+
+登入後務必執行 `auth_status` 與 `list_projects`，確認看得到**原本帳號的專案**；如果專案不見或清單異常，先核對登入的是不是同一個帳號，**不要急著進行同步**。不要將密碼提供給 AI Agent，也不要繞過 Google 的瀏覽器安全警示。公用／還原電腦使用結束後，應依上游支援的方式清除這次 MCP 登入工作階段。
+
 登入成功後，瀏覽器的日常登入狀態不一定等同於 MCP 的專用 Session。原作者文件說明 Session 可能因閒置而過期，需要重新登入。若收到 `AUTH_EXPIRED`，重新執行上面的 `login`，再重啟 MCP Client 並驗證。
 
 ## 5. 選擇要連動的 AI 工具
