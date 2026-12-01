@@ -20,7 +20,24 @@ This is an independent integration of the third-party `mhmdaskari/overleaf-web-m
 
 Identify OS, architecture, shell, account permissions, and whether the computer is shared or reset-protected. Check existing software first and reuse compatible installations.
 
-**Windows — commands to run in PowerShell** (use `.cmd` to avoid PowerShell's `npm.ps1` / `npx.ps1` execution-policy block):
+### Windows shell selection (mandatory)
+
+The upstream command is `npx overleaf-web-mcp login`. On Windows, `npx.cmd` explicitly selects the CMD launcher supplied with Node.js; it is not a different MCP package.
+
+- **PowerShell:** use `npm.cmd` and `npx.cmd` by default for all installation and verification commands. Bare `npm` and `npx` may resolve to PowerShell scripts blocked by Execution Policy.
+- **Command Prompt (CMD):** bare `npm` and `npx` are normally valid; explicit `npm.cmd` and `npx.cmd` also work when the standard Node.js launchers are installed.
+- **macOS/Linux:** use `npm` and `npx`, never the Windows .cmd suffix.
+- Do not change Execution Policy. If a launcher is missing, inspect PATH and the Node.js installation before proceeding.
+
+For troubleshooting in PowerShell, use these read-only checks; a failed bare `npx -v` does not prevent using a working `npx.cmd`:
+
+```powershell
+Get-Command npx -All
+Get-ExecutionPolicy -List
+npx.cmd -v
+```
+
+**Windows — prerequisite checks in PowerShell:**
 
 ```powershell
 node -v
@@ -86,11 +103,13 @@ On macOS, repair preexisting Node/Homebrew `dyld` dependency problems before ret
 
 > **WARNING — USER ACTION REQUIRED. DO NOT RUN LOGIN FROM THE AGENT.**
 >
-> The user must open a **separate, visible** Windows **Command Prompt (CMD)** or **PowerShell** window, under the **same Windows account**, and personally execute:
+> The user must open a **separate, visible** Windows **Command Prompt (CMD)** or **PowerShell** window, under the **same Windows account**, and personally execute the following Windows-compatible default:
 >
 > ```cmd
 > npx.cmd overleaf-web-mcp login
 > ```
+>
+> In CMD, `npx overleaf-web-mcp login` is also valid. In PowerShell, prefer `npx.cmd` because bare `npx` may be blocked by Execution Policy. **Choose one command only; do not start two login attempts.**
 >
 > On macOS/Linux, the user opens Terminal themselves and runs:
 >
@@ -102,7 +121,7 @@ On macOS, repair preexisting Node/Homebrew `dyld` dependency problems before ret
 >
 > **Stop here and wait until the user explicitly says the browser sign-in is complete.** Do not collect passwords, MFA codes, browser cookies, or session data.
 
-**Mandatory prohibition:** Never call `overleaf-web-mcp login`, `npx.cmd ... login`, or the MCP `sign_in` tool from an agent shell, background task, detached process, or GUI helper. A classroom test with Antigravity produced invisible browser windows and recurring login locks when the agent launched login. User-run CMD/PowerShell login is the normal path, **not a fallback**.
+**Mandatory prohibition:** Never call `overleaf-web-mcp login`, `npx ... login`, `npx.cmd ... login`, or the MCP `sign_in` tool from an agent shell, background task, detached process, or GUI helper. A classroom test with Antigravity produced invisible browser windows and recurring login locks when the agent launched login. User-run CMD/PowerShell login is the normal path, **not a fallback**.
 
 If the user sees `sign_in_in_progress`, do not retry repeatedly. First check whether a sign-in/browser process is genuinely active. Windows classroom testing identified `%APPDATA%\overleaf-web-mcp\chrome-profile.lock`; a lock can be **normal while login is running**. Never modify a live lock. If it is confirmed stale, identify relevant processes and ask before *renaming only the stale lock directory* to a unique backup name; do not delete `chrome-profile`, cookies, or unrelated Node/Chrome processes. If in doubt, report BLOCKED.
 
