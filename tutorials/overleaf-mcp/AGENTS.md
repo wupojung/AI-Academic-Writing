@@ -28,6 +28,8 @@ If Node.js is missing or incompatible, use an appropriate official supported LTS
 
 Run `overleaf-web-mcp login` in the user's interactive desktop session. Stop at the authentication boundary: the user must enter credentials, SSO, and MFA personally in the browser. Never request, read, print, or transmit passwords, cookies, or session secrets.
 
+**Google OAuth / separate browser profile troubleshooting:** Before launching login, ask whether the user normally signs in with Google. Explain that the MCP login launches a separate browser profile and Google OAuth may fail or behave differently. Recommend an **Overleaf-specific email/password fallback for the same account** when appropriate. Direct the user to the official Overleaf password reset page (`https://www.overleaf.com/user/password/reset`) if they need to set/reset an Overleaf-specific password; this is **not their Google password**, and do not instruct them to change Google credentials or create a new Overleaf account. A managed/institutional account may require SSO instead. Google login is not universally unsupported; upstream documents SSO as part of its browser flow. Never attempt to bypass a browser or identity-provider security check. On success, verify both authentication and the identity/expected projects before any optional synchronization.
+
 Verify authentication using `auth_status` through an available MCP client or the upstream CLI, checking actual supported syntax first. If verification is unavailable, mark PENDING. For `AUTH_EXPIRED`, guide the user through sign-in again; avoid unlimited retries.
 
 ## Phase 4 — Ask which clients to configure
