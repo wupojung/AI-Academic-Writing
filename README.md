@@ -21,7 +21,7 @@ This third-party open-source project connects MCP-compatible AI agents to Overle
 - **[README.md — Installation tutorial](tutorials/overleaf-mcp/README.md)**: for readers who prefer manual setup.
 - **[AGENTS.md — Agent-assisted installation](tutorials/overleaf-mcp/AGENTS.md)**: give this file to an AI agent with local terminal access and ask it to install the tool, guide you through browser sign-in, and ask which IDEs or CLIs to configure.
 
-The current lesson is written in Traditional Chinese.
+The lesson is available in English and Traditional Chinese.
 
 > This repository provides independent educational material and integration guidance. It is not affiliated with Overleaf or the featured tool's developers. Review upstream documentation for compatibility, account security, and terms-of-service risks. Installation and sign-in require user authorization.
 
