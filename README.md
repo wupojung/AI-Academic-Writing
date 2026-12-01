@@ -1,68 +1,53 @@
 # AI Academic Writing
 
-> AI 輔助學術寫作：繁體中文教材、MCP 整合、Agent 指令與研究工作流程。
->
-> **AI-Assisted Academic Writing — Tutorials, MCP Integrations & Agent Workflows**
+**AI 輔助學術寫作｜開源教材與工具收錄**
 
-本專案提供可公開分享的學術寫作教材，協助教師、研究生與學生在 **Windows、macOS 或 Linux** 上使用 AI CLI / IDE，逐步建立 LaTeX、Overleaf 及其他研究工具工作流程。教材以繁體中文為主，保留英文工具名稱，並以可重現、可驗證、保護研究資料為原則。
+這是一個持續整理中的開源教材專案，希望讓教師、研究生與學生更容易使用 AI 工具輔助學術研究與論文寫作。
 
-## 開始使用
+我們會逐步收錄實用的開源工具、MCP（Model Context Protocol）、Agent Skills 與研究工作流程，並將其整理成容易閱讀的繁體中文教材，以及可交給 AI Agent 執行的安裝指引。
 
-### 想讓 AI Agent 幫你安裝（懶人模式）
+專案目前仍在起步階段，歡迎一起參與、提出建議與交流使用經驗。
 
-1. 先開啟 **[第一課專用 AGENTS.md](tutorials/overleaf-mcp/AGENTS.md)**。
-2. 將第一課的 `AGENTS.md` 連結交給具備終端機操作能力的 AI Agent（如 Codex CLI、Claude Code、Antigravity）。
-3. 告訴它：「**請閱讀 tutorials/overleaf-mcp/AGENTS.md，依照規範安裝 Overleaf Web MCP。登入時讓我在瀏覽器自行輸入帳號密碼；完成後再問我希望連動哪些 AI 工具。**」
-4. Agent 應先檢查環境，再安裝、啟動瀏覽器登入、詢問要設定的客戶端，最後進行唯讀驗證；不會在未經確認時同步或改寫論文。
+## 已收錄工具
 
-> 注意：Markdown 本身不會自動執行。Agent 必須能使用本機終端機、具有安裝權限，且你仍須親自完成帳號登入與必要的授權。
+### 01｜Overleaf Web MCP
 
-### 想自己按照教材操作
+第一個收錄的工具是 **[mhmdaskari/overleaf-web-mcp](https://github.com/mhmdaskari/overleaf-web-mcp)**。
 
-閱讀第一課：
+這個第三方開源專案能讓支援 MCP 的 AI Agent 與 Overleaf 連動，協助讀取論文專案、管理 LaTeX 檔案、編譯，以及在確認差異後同步本機資料夾。
 
-**[Lesson 01｜Overleaf Web MCP 安裝、登入與 AI Agent 連動](tutorials/overleaf-mcp/README.md)**
+我們已將它整理成第一份教材：
 
-內容包含 Node.js 環境檢查、MCP 安裝、瀏覽器登入、Codex / Claude Code / Antigravity 的設定、連線測試、AUTH_EXPIRED 問題與安全同步原則。
+- **[安裝教學 README.md](tutorials/overleaf-mcp/README.md)**：給想自行了解與操作的讀者。
+- **[Agent 自動安裝 AGENTS.md](tutorials/overleaf-mcp/AGENTS.md)**：交給具備本機操作能力的 AI Agent，依步驟協助安裝、引導本人登入，並詢問要連動哪些 IDE 或 CLI。
 
-## 教材規劃
+> 本專案僅提供獨立教材與整合指引，不是上述工具的開發者或官方代表。第三方 MCP 的相容性、帳號安全與服務條款風險，請先閱讀原作者說明。安裝與登入仍需使用者自行授權。
 
-| 模組 | 內容 | 狀態 |
-| --- | --- | --- |
-| Lesson 01 | [Overleaf Web MCP](tutorials/overleaf-mcp/README.md) | 初版教材 |
-| LaTeX | 模組化論文、參考文獻及編譯 | 規劃中 |
-| Academic Writing Skills | 學術寫作與風格審查 | 規劃中 |
-| Citation Verification | 引用與研究證據查核 | 規劃中 |
-| Research Workflows | GitHub、Zotero、多 Agent 協作 | 規劃中 |
+## 後續規劃
 
-本 Repository 是**教材與整合指引**，並非 Overleaf MCP 本身，也不是 Overleaf 或上述 AI 工具的官方專案。
+未來希望逐步補充更多與學術研究相關的實用工具，例如：
 
-## 使用方式與安全
+- LaTeX 論文撰寫、編譯與投稿格式整理。
+- Zotero、GitHub 等研究資料與版本管理工具。
+- 學術寫作、語言風格、文獻回顧與引用查核的 Agent Skills。
+- 多個 AI Agent 協作的可重現研究流程。
 
-- **先學會唯讀驗證，再操作實際論文。** 初次同步請使用測試專案；任何遠端覆蓋、刪除或大量上傳，均應先檢查差異並取得使用者確認。
-- **不要把密碼、Cookie、Session、API Token 或私人論文資料提交到 GitHub。** Public Repository 任何人都能閱讀。
-- AI 產生或修改的論文內容，須由作者核對引用、數據、研究倫理與投稿規定。Agent Skill 應提升表達品質與學術誠信，不應用於偽造來源或規避規範。
-- 第三方 Overleaf MCP 使用 Overleaf 非公開的網頁介面，可能因服務更新而中斷；自動化操作亦可能有服務條款及帳號風險，請閱讀原作者警示。
+這些都是待發展方向，並非目前已經完成的功能。我們會優先收錄有實際用途、來源明確且能逐步驗證的工具。
 
-## 專案結構
+## 歡迎提供想法與貢獻！
 
-```text
-AI-Academic-Writing/
-├── README.md                         # 教材首頁
-├── AGENTS.md                         # Agent 課程索引
-└── tutorials/
-    └── overleaf-mcp/
-        ├── README.md                 # 第一課：供人閱讀的逐步教學
-        └── AGENTS.md                 # 第一課：給 AI 的自動安裝指令
-```
+**這個專案不希望只是一份單向的安裝說明，而是讓教師、學生與開發者一起累積的學術工具教材。**
 
-## 來源與致謝
+如果你有好用的 GitHub 開源工具、MCP、Agent Skill，或是在使用 AI 協助研究與論文寫作時碰到問題，都非常歡迎提出。
 
-第一課教學使用 **[mhmdaskari/overleaf-web-mcp](https://github.com/mhmdaskari/overleaf-web-mcp)**（第三方開源專案、原專案為 MIT License）。請同時參考：
+我們尤其希望收到：值得收錄的工具推薦、實際使用心得、Windows/macOS 安裝經驗、教材錯誤回報，以及對未來教學主題的建議。
 
-- [原作者使用說明](https://github.com/mhmdaskari/overleaf-web-mcp)
-- [原作者安裝文件](https://mhmdaskari.github.io/overleaf-web-mcp/install/)
-- [工具與安全規格](https://mhmdaskari.github.io/overleaf-web-mcp/tools/)
-- [Node.js 官方網站](https://nodejs.org/)
+你可以透過 GitHub **[Issues](../../issues)** 分享想法或提出問題；如果願意協助改進教材，也歡迎提交 **[Pull Request](../../pulls)**。
 
-本教材為初版，指令可能因作業系統、CLI / IDE 版本而異。若發現文件過時，歡迎提出 Issue 或 Pull Request。
+提出工具建議時，若能附上原始 GitHub 網址、主要用途、適用情境及你自己的測試經驗，會更方便大家一起評估。
+
+**歡迎一起把 AI 學術寫作的工具與知識，整理成每個人都能學習與使用的資源。**
+
+---
+
+本專案以繁體中文教材為主，持續更新中。所有 AI 輔助的研究與寫作內容仍應由使用者自行核對，遵守學術倫理及所屬機構、期刊的相關規範。
