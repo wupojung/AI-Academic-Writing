@@ -84,9 +84,9 @@ Use the actual executable path in client configuration. On Apple Silicon it migh
 
 ## 4. Sign in through the browser
 
-**Windows (Command Prompt, user-operated)**
+**Windows (CMD or PowerShell, user-operated)**
 
-Press `Win + R`, type `cmd`, and press Enter. Run the following command yourself under your normal OS account. Do not let the agent launch login in a background task.
+Press `Win + R`, type `cmd`, and press Enter, or open PowerShell yourself. Run the following command yourself under your normal OS account. Do not let the agent launch login in a background task.
 
 ```powershell
 npx.cmd overleaf-web-mcp login
@@ -122,6 +122,12 @@ On an institutional/managed Overleaf account, password login may be unavailable;
 Never type passwords into an AI chat, save them in a GitHub repository, or bypass Google/browser security warnings. On shared or reset-protected machines, clean up the MCP session using the upstream-supported procedure before leaving.
 
 Your everyday browser session may differ from the MCP session. The upstream documentation notes that sessions may expire after inactivity. If you encounter `AUTH_EXPIRED`, repeat login, restart the MCP client, and verify access.
+
+### Known issue: agent-launched login and recurring profile locks
+
+Windows classroom testing with Antigravity found that agent-launched Chrome processes did not reliably display a sign-in window. Cancelling the agent left a lock, and another agent attempt recreated chrome-profile.lock after the old lock was renamed. Manual launch opened a visible browser; completed authentication remains unverified.
+
+**Agents must never launch login**, including via background tasks, agent shell tools, detached processes, or MCP sign-in tools. Do not retry agent-launched login after lock recovery. Users must open CMD or PowerShell themselves (Terminal on macOS/Linux), run the section 4 command, and notify the agent for verification. This is the standard workflow, not a fallback. A lock during active login is normal; never move an active lock.
 
 ### Stale login lock (Windows)
 
