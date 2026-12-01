@@ -31,6 +31,18 @@
 
 **投稿前請問自己：我是否讀過、理解、查證並能為每一項研究主張負責？**
 
+## 學術研究提示詞庫
+
+不需安裝，直接複製提示詞至 AI 對話。V0.1 初稿，尚待課堂驗證。
+
+**[完整提示詞索引](prompts/README.zh-TW.md)** · [English](prompts/README.md)
+
+- P01 — [A2Z — 完整論文架構](prompts/a2z/README.zh-TW.md)
+- P02 — [A2F — 學術摘要](prompts/a2f/README.zh-TW.md)
+- P03 — [五大核心思維](prompts/5-cores/README.zh-TW.md)
+- P04 — [三大設計權衡](prompts/3-trade-offs/README.zh-TW.md)
+- P05 — [十大深度測驗](prompts/10-deep-questions/README.zh-TW.md)
+
 ## 已收錄工具
 
 ### 01｜Overleaf Web MCP
