@@ -39,28 +39,8 @@ Copy-ready prompts for academic exploration, paper planning, and critical thinki
 
 ## Featured tools
 
-### 01 | Overleaf Web MCP
-
-Our first featured tool is **[mhmdaskari/overleaf-web-mcp](https://github.com/mhmdaskari/overleaf-web-mcp)**.
-
-This third-party open-source project connects MCP-compatible AI agents to Overleaf, enabling manuscript access, LaTeX file management, compilation, and local folder synchronization after reviewing changes.
-
-- **[README.md — Installation tutorial](tutorials/overleaf-mcp/README.md)**: for readers who prefer manual setup.
-- **[AGENTS.md — Agent-assisted installation](tutorials/overleaf-mcp/AGENTS.md)**: give this file to an AI agent with local terminal access and ask it to install the tool, guide you through browser sign-in, and ask which IDEs or CLIs to configure.
-
-The lesson is available in English and Traditional Chinese.
-
-- **[Illustrated classroom tutorial (HackMD, Traditional Chinese)](https://hackmd.io/@wupojung/Overleaf-Web-MCP)**
-
-> This repository provides independent educational material and integration guidance. It is not affiliated with Overleaf or the featured tool's developers. Review upstream documentation for compatibility, account security, and terms-of-service risks. Installation and sign-in require user authorization.
-
-## Lesson navigation
-
-- [English lesson](tutorials/overleaf-mcp/README.md) · [Traditional Chinese lesson](tutorials/overleaf-mcp/README.zh-TW.md)
-- [Agent installer catalog](AGENTS.md) · [Overleaf installer](tutorials/overleaf-mcp/AGENTS.md)
-- [Upstream installation](https://mhmdaskari.github.io/overleaf-web-mcp/install/) · [Tool reference](https://mhmdaskari.github.io/overleaf-web-mcp/tools/)
-
-**Lesson 01 V1.0:** On 2026-12-01 the instructor reported successful Windows / Antigravity installation, manual login and workspace connection. Broader platform and advanced writing/sync acceptance are outside this closeout.
+**[Overleaf Web MCP — Installation and usage tutorial](tutorials/overleaf-mcp/README.md)**  
+Connect AI assistants to Overleaf for LaTeX manuscript workflows. [繁體中文](tutorials/overleaf-mcp/README.zh-TW.md) · [Illustrated guide](https://hackmd.io/@wupojung/Overleaf-Web-MCP)
 
 ## Future directions
 
