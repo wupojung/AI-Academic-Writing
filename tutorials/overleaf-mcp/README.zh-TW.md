@@ -2,6 +2,8 @@
 
 [English](README.md) | **繁體中文**
 
+**Step-by-Step 圖文操作手冊（HackMD）：** [Overleaf Web MCP 完整教學](https://hackmd.io/@wupojung/Overleaf-Web-MCP)
+
 > **目標：** 在 Windows / macOS / Linux 安裝 Node.js 與 Overleaf Web MCP，讓 Codex、Claude Code、Antigravity 等 AI Agent 連接 Overleaf；完成唯讀驗證後，再決定是否同步本機 LaTeX 專案。
 
 **懶人模式：** 不想自己執行指令？將 [本課專用 AGENTS.md](AGENTS.md) 交給可操作終端機的 AI Agent，說：「請依照 tutorials/overleaf-mcp/AGENTS.md 幫我安裝 Overleaf MCP；登入時引導我在外部命令提示字元或終端機手動執行登入，完成後問我要連動哪些 AI 工具。」
