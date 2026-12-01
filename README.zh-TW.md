@@ -27,6 +27,14 @@
 
 > 本專案僅提供獨立教材與整合指引，不是上述工具的開發者或官方代表。第三方 MCP 的相容性、帳號安全與服務條款風險，請先閱讀原作者說明。安裝與登入仍需使用者自行授權。
 
+## 教材導覽
+
+- [英文教材](tutorials/overleaf-mcp/README.md) · [繁體中文教材](tutorials/overleaf-mcp/README.zh-TW.md)
+- [AI Agent 安裝索引](AGENTS.md) · [Overleaf 安裝指令](tutorials/overleaf-mcp/AGENTS.md)
+- [原作者安裝文件](https://mhmdaskari.github.io/overleaf-web-mcp/install/) · [工具說明](https://mhmdaskari.github.io/overleaf-web-mcp/tools/)
+
+**Lesson 01 V1.0：** 2026-12-01 教師回報 Windows / Antigravity 安裝、手動登入與工作區連動正常。其他平台及進階寫作、同步驗收不列入本次結案。
+
 ## 後續規劃
 
 未來希望逐步補充更多與學術研究相關的實用工具，例如：
