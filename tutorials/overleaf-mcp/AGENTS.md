@@ -4,7 +4,7 @@
 
 This file is an **executable instruction set for an AI agent with local shell access**. When the user requests installation, perform the environment checks and safe installation steps. Do not merely paraphrase these instructions.
 
-After installation, **the user—not the agent—runs the interactive Overleaf login command in a separate terminal**. Once the user reports completion, verify the authenticated account and project access. Then ask whether to connect an existing local writing folder or create a new one, confirm the exact folder name and absolute path, configure the selected AI client, and wait for the user's writing instructions. Draft locally and synchronize to Overleaf **only after the user authorizes the target project and proposed changes**.
+After installation, **the user—not the agent—runs the interactive Overleaf login command in a visible user-operated terminal**. Once the user reports completion, verify the authenticated account and project access. Then ask whether to connect an existing local writing folder or create a new one, confirm the exact folder name and absolute path, configure the selected AI client, and wait for the user's writing instructions. Draft locally and synchronize to Overleaf **only after the user authorizes the target project and proposed changes**.
 
 This is an independent integration of the third-party `mhmdaskari/overleaf-web-mcp` package. It uses Overleaf's private web APIs; warn about compatibility, service terms, account risk, and protecting manuscripts. Do not assume any paid Overleaf capabilities.
 
@@ -113,11 +113,11 @@ Detect the current AI client during Phase 1 using available IDE/runtime context;
 >
 > On macOS/Linux, open an external Terminal yourself and run `npx overleaf-web-mcp login`.
 
-For Antigravity, never use its integrated terminal, agent shell tools, background tasks, or GUI launch helpers to initiate login, even after lock recovery. Wait for the user's completion report and then perform Phase 4. This observed issue is specific to the tested Antigravity environment; do not claim that all IDEs have the same defect. The general human-operated login rule below remains applicable to all clients.
+An alternative reported successful by the instructor on 2026-12-01 is to fully close and restart Antigravity after installation, open its visible integrated terminal, and have the user personally type the login command. A restart may refresh inherited environment variables and PATH; the precise cause was not isolated. Never initiate login using agent shell tools, automated terminal input, background tasks, or GUI launch helpers, even after lock recovery. Wait for the user's completion report and then perform Phase 4. This observed issue is specific to the tested Antigravity environment; do not claim that all IDEs have the same defect. The general human-operated login rule below remains applicable to all clients.
 
 > **WARNING — USER ACTION REQUIRED. DO NOT RUN LOGIN FROM THE AGENT.**
 >
-> The user must open a **separate, visible** Windows **Command Prompt (CMD)** or **PowerShell** window, under the **same Windows account**, and personally execute the following Windows-compatible default:
+> The recommended method is for the user to open a **separate, visible** Windows **Command Prompt (CMD)** or **PowerShell** window, under the **same Windows account**, and personally execute the following Windows-compatible default:
 >
 > ```cmd
 > npx.cmd overleaf-web-mcp login
@@ -135,7 +135,7 @@ For Antigravity, never use its integrated terminal, agent shell tools, backgroun
 >
 > **Stop here and wait until the user explicitly says the browser sign-in is complete.** Do not collect passwords, MFA codes, browser cookies, or session data.
 
-**Mandatory prohibition:** Never call `overleaf-web-mcp login`, `npx ... login`, `npx.cmd ... login`, or the MCP `sign_in` tool from an agent shell, background task, detached process, or GUI helper. A classroom test with Antigravity produced invisible browser windows and recurring login locks when the agent launched login. User-run CMD/PowerShell login is the normal path, **not a fallback**.
+**Mandatory prohibition:** Never call `overleaf-web-mcp login`, `npx ... login`, `npx.cmd ... login`, or the MCP `sign_in` tool from an agent shell, background task, detached process, or GUI helper. A classroom test with Antigravity produced invisible browser windows and recurring login locks when the agent launched login. User-run external CMD/PowerShell is recommended; after a full Antigravity restart, its visible integrated terminal is also permitted for manual user input.
 
 If the user sees `sign_in_in_progress`, do not retry repeatedly. First check whether a sign-in/browser process is genuinely active. Windows classroom testing identified `%APPDATA%\overleaf-web-mcp\chrome-profile.lock`; a lock can be **normal while login is running**. Never modify a live lock. If it is confirmed stale, identify relevant processes and ask before *renaming only the stale lock directory* to a unique backup name; do not delete `chrome-profile`, cookies, or unrelated Node/Chrome processes. If in doubt, report BLOCKED.
 
