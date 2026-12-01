@@ -86,9 +86,28 @@ command -v node
 
 ## 4. 開啟瀏覽器登入 Overleaf
 
-```sh
-overleaf-web-mcp login
+**Windows（PowerShell / CMD）**
+
+```powershell
+npx.cmd overleaf-web-mcp login
 ```
+
+**macOS / Linux**
+
+```sh
+npx overleaf-web-mcp login
+```
+
+Windows 教室實測：PowerShell 可能阻擋 npm.ps1 / npx.ps1。請使用 npm.cmd / npx.cmd（全域 MCP 可用 overleaf-web-mcp.cmd），不要修改 Execution Policy。第 2、3 節的 npm 指令在 Windows 同樣改用 npm.cmd。
+
+登入後在 Windows 執行：
+
+```powershell
+npx.cmd overleaf-web-mcp call auth_status
+npx.cmd overleaf-web-mcp projects list
+```
+
+macOS/Linux 使用相同指令但省略 .cmd。必須確認認證有效且專案清單符合預期帳號。背景任務執行中不代表瀏覽器可見或登入成功。如果 Agent 無法開啟可見視窗，先停止本次登入任務，再由使用者在外部終端機以同一 OS 帳號執行登入命令。遇到 sign_in_in_progress 時先完成或關閉既有登入視窗，不要重複啟動。
 
 程式會開啟專用瀏覽器視窗。請**本人**完成電子郵件／密碼登入、SSO 或 MFA（依帳號設定）。不要把密碼輸入聊天視窗，也不要將 Session/Cookie 分享給任何人。
 
@@ -187,7 +206,9 @@ overleaf/  # 範例名稱，也可以使用 manuscript/、paper/ 或自訂目錄
 
 | 狀況 | 處理方式 |
 | --- | --- |
-| `AUTH_EXPIRED` | 執行 `overleaf-web-mcp login` 重新登入 |
+| `AUTH_EXPIRED` | 依第 4 節重新登入並驗證 |
+| `sign_in_in_progress` | 先完成或關閉既有登入視窗 |
+| PowerShell PSSecurityException | 使用 npm.cmd / npx.cmd，不修改執行原則 |
 | 找不到 CLI | 確認全域安裝、PATH、`where.exe` 或 `command -v` |
 | Node.js 報 `dyld` | 先修復 macOS Homebrew Node.js 相依套件 |
 | IDE 找不到 MCP | 確認設定格式、執行檔絕對路徑與 IDE 重啟 |
