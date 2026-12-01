@@ -6,7 +6,21 @@
 
 > **目標：** 在 Windows / macOS / Linux 安裝 Node.js 與 Overleaf Web MCP，讓 Codex、Claude Code、Antigravity 等 AI Agent 連接 Overleaf；完成唯讀驗證後，再決定是否同步本機 LaTeX 專案。
 
-**懶人模式：** 不想自己執行指令？將 [本課專用 AGENTS.md](AGENTS.md) 交給可操作終端機的 AI Agent，說：「請依照 tutorials/overleaf-mcp/AGENTS.md 幫我安裝 Overleaf MCP；登入時引導我在外部命令提示字元或終端機手動執行登入，完成後問我要連動哪些 AI 工具。」
+**懶人模式：** 不想自己執行指令？將 [本課專用 AGENTS.md](AGENTS.md) 交給可操作終端機的 AI Agent，說：「請依照 tutorials/overleaf-mcp/AGENTS.md 幫我安裝 Overleaf MCP；登入時引導我在可見終端機手動執行登入，完成後問我要連動哪些 AI 工具。」
+
+[回到專案首頁](../../README.zh-TW.md) · [Agent 安裝索引](../../AGENTS.md)
+
+## 教材目錄
+
+- 1. 先認識 MCP 與工具來源
+- 2. 準備環境
+- 3. 安裝指定的 Overleaf Web MCP
+- 4. 開啟瀏覽器登入 Overleaf
+- 5. 選擇要連動的 AI 工具
+- 6. 唯讀連線測試（必做）
+- 7. 選用：本機論文與 Overleaf 同步
+- 8. 常見問題
+- 9. 課堂建議練習
 
 ## 1. 先認識 MCP 與工具來源
 
@@ -217,6 +231,8 @@ overleaf/  # 範例名稱，也可以使用 manuscript/、paper/ 或自訂目錄
 應排除 `.git/`、憑證、Session、API Keys、編譯暫存檔及不需要的私有研究資料。請勿將老師或同學的手稿誤傳至公開 Repository。
 
 ## 8. 常見問題
+
+快速診斷（唯讀）：Windows 執行 `npx.cmd overleaf-web-mcp doctor`；macOS/Linux 使用 `npx overleaf-web-mcp doctor`。必要時附上指定專案 ID。此為上游診斷指令，不會修改論文。
 
 | 狀況 | 處理方式 |
 | --- | --- |
