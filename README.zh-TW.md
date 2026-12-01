@@ -39,28 +39,8 @@
 
 ## 已收錄工具
 
-### 01｜Overleaf Web MCP
-
-第一個收錄的工具是 **[mhmdaskari/overleaf-web-mcp](https://github.com/mhmdaskari/overleaf-web-mcp)**。
-
-這個第三方開源專案能讓支援 MCP 的 AI Agent 與 Overleaf 連動，協助讀取論文專案、管理 LaTeX 檔案、編譯，以及在確認差異後同步本機資料夾。
-
-我們已將它整理成第一份教材：
-
-- **[繁體中文安裝教學](tutorials/overleaf-mcp/README.zh-TW.md)**：給想自行了解與操作的讀者。
-- **[Agent 自動安裝 AGENTS.md](tutorials/overleaf-mcp/AGENTS.md)**：交給具備本機操作能力的 AI Agent，依步驟協助安裝、引導本人登入，並詢問要連動哪些 IDE 或 CLI。
-
-- **[HackMD 圖解實作教學](https://hackmd.io/@wupojung/Overleaf-Web-MCP)**：課堂操作步驟與截圖。
-
-> 本專案僅提供獨立教材與整合指引，不是上述工具的開發者或官方代表。第三方 MCP 的相容性、帳號安全與服務條款風險，請先閱讀原作者說明。安裝與登入仍需使用者自行授權。
-
-## 教材導覽
-
-- [英文教材](tutorials/overleaf-mcp/README.md) · [繁體中文教材](tutorials/overleaf-mcp/README.zh-TW.md)
-- [AI Agent 安裝索引](AGENTS.md) · [Overleaf 安裝指令](tutorials/overleaf-mcp/AGENTS.md)
-- [原作者安裝文件](https://mhmdaskari.github.io/overleaf-web-mcp/install/) · [工具說明](https://mhmdaskari.github.io/overleaf-web-mcp/tools/)
-
-**Lesson 01 V1.0：** 2026-12-01 教師回報 Windows / Antigravity 安裝、手動登入與工作區連動正常。其他平台及進階寫作、同步驗收不列入本次結案。
+**[Overleaf Web MCP — 安裝與使用教學](tutorials/overleaf-mcp/README.zh-TW.md)**  
+讓 AI 助理連動 Overleaf，協助 LaTeX 論文寫作。[English](tutorials/overleaf-mcp/README.md) · [HackMD 圖解教學](https://hackmd.io/@wupojung/Overleaf-Web-MCP)
 
 ## 後續規劃
 
