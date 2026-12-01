@@ -8,6 +8,20 @@
 
 **Agent-assisted setup:** Give this lesson's [AGENTS.md](AGENTS.md) to an AI agent with local terminal access. Ask it to install Overleaf MCP, guide you to run sign-in manually in a visible terminal, and then ask which AI clients to configure.
 
+[Repository home](../../README.md) · [Agent installer catalog](../../AGENTS.md)
+
+## Contents
+
+- 1. Understanding MCP and the upstream tool
+- 2. Prepare the environment
+- 3. Install Overleaf Web MCP
+- 4. Sign in through the browser
+- 5. Choose AI clients to connect
+- 6. Read-only connection test (required)
+- 7. Optional: synchronize a local manuscript
+- 8. Troubleshooting
+- 9. Classroom exercise
+
 ## 1. Understanding MCP and the upstream tool
 
 [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) enables compatible AI clients to call external tools. This lesson uses the third-party, MIT-licensed [mhmdaskari/overleaf-web-mcp](https://github.com/mhmdaskari/overleaf-web-mcp), not an official Overleaf MCP server. It supports sign-in, project access, compilation, folder comparison, and synchronization.
@@ -215,6 +229,8 @@ Suggested prompt:
 Exclude `.git/`, credentials, sessions, API keys, temporary build files, and unnecessary private research data. Never upload private manuscripts to a public repository accidentally.
 
 ## 8. Troubleshooting
+
+Read-only diagnostics: run `npx.cmd overleaf-web-mcp doctor` on Windows or `npx overleaf-web-mcp doctor` on macOS/Linux; optionally append the target project ID. This upstream diagnostic does not modify manuscripts.
 
 | Symptom | Action |
 | --- | --- |
