@@ -27,6 +27,14 @@ The lesson is available in English and Traditional Chinese.
 
 > This repository provides independent educational material and integration guidance. It is not affiliated with Overleaf or the featured tool's developers. Review upstream documentation for compatibility, account security, and terms-of-service risks. Installation and sign-in require user authorization.
 
+## Lesson navigation
+
+- [English lesson](tutorials/overleaf-mcp/README.md) · [Traditional Chinese lesson](tutorials/overleaf-mcp/README.zh-TW.md)
+- [Agent installer catalog](AGENTS.md) · [Overleaf installer](tutorials/overleaf-mcp/AGENTS.md)
+- [Upstream installation](https://mhmdaskari.github.io/overleaf-web-mcp/install/) · [Tool reference](https://mhmdaskari.github.io/overleaf-web-mcp/tools/)
+
+**Lesson 01 V1.0:** On 2026-12-01 the instructor reported successful Windows / Antigravity installation, manual login and workspace connection. Broader platform and advanced writing/sync acceptance are outside this closeout.
+
 ## Future directions
 
 We plan to add more tools and educational resources covering:
