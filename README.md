@@ -2,13 +2,7 @@
 
 **English** | [繁體中文](README.zh-TW.md)
 
-**Open educational resources and tools for AI-assisted academic writing**
-
-This community-driven project helps educators, graduate students, and researchers use AI tools for academic research and manuscript writing.
-
-We aim to curate useful open-source tools, Model Context Protocol (MCP) integrations, Agent Skills, and research workflows, with accessible tutorials and installation instructions that AI agents can follow.
-
-The project is in its early stages. Ideas, feedback, and contributions are welcome.
+Educational resources for teachers, students, and researchers using AI to support academic research and manuscript writing.
 
 ## Academic integrity and responsible AI use
 
@@ -31,50 +25,14 @@ The project is in its early stages. Ideas, feedback, and contributions are welco
 
 **Before submission, ask yourself: Have I read, understood, verified, and taken responsibility for every research claim?**
 
-## Academic Research Prompt Library
+## Learning resources
 
-Copy-ready prompts for academic exploration, paper planning, and critical thinking. No installation required.
+| Resource | Description |
+|---|---|
+| [Academic Research Prompt Library](prompts/README.md) | Copy-ready prompts for research and academic writing. |
+| [Overleaf Web MCP](tutorials/overleaf-mcp/README.md) | Installation and usage tutorial for connecting AI agents to Overleaf. |
+| [Agent installation guide](AGENTS.md) | Instructions for agent-assisted tool installation. |
 
-**[Browse the Prompt Library →](prompts/README.md)** · [繁體中文](prompts/README.zh-TW.md)
+## Stay connected
 
-## Featured tools
-
-**[Overleaf Web MCP — Installation and usage tutorial](tutorials/overleaf-mcp/README.md)**  
-Connect AI assistants to Overleaf for LaTeX manuscript workflows. [繁體中文](tutorials/overleaf-mcp/README.zh-TW.md) · [Illustrated guide](https://hackmd.io/@wupojung/Overleaf-Web-MCP)
-
-## Future directions
-
-We plan to add more tools and educational resources covering:
-
-- LaTeX writing, compilation, and publication templates.
-- Research data and version management with Zotero and GitHub.
-- Agent Skills for academic writing, natural scholarly style, literature reviews, and citation verification.
-- Reproducible multi-agent research workflows.
-
-These are planned topics, not completed features. We prioritize practical tools with identifiable sources and verifiable behavior.
-
-## Proposed teaching resources: writing and AI detection (not yet implemented)
-
-These are third-party references for a possible future lesson. They are **not part of the completed Overleaf Web MCP Lesson 01**, and have not been installed or validated in our classroom.
-
-- **[speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw)**: Traditional Chinese/Taiwanese usage and natural-prose editing Agent Skill.
-- **[academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer)**: Academic English editing Agent Skill emphasizing preservation of numbers, citations, and evidence-calibrated claims.
-- **[GPTZero](https://gptzero.me/)**: Third-party AI-text detection service for critical classroom evaluation. **Do not treat its score alone as proof of student misconduct or authorship.**
-
-The first two are editorial Skills; GPTZero is an online detection service, not an MCP server or writing Skill. Use them to teach clear writing, accurate evidence, and responsible AI-use disclosure—not detector evasion. Before submitting unpublished manuscripts or student work to any third party, review permissions, institutional requirements, and privacy terms. GPTZero states that web-scanned text is stored in scan history, with deletion controls.
-
-## Ideas and contributions welcome!
-
-We hope to build a shared educational resource with teachers, students, researchers, and developers.
-
-Have a useful open-source tool, MCP integration, or Agent Skill to recommend? Encountered a problem while using AI for academic research? We would love to hear your ideas, experiences, installation feedback, and suggestions for future tutorials.
-
-Share your ideas through GitHub Issues, or contribute improvements through Pull Requests. When recommending a tool, please include its original repository, purpose, use cases, and any testing experience.
-
-If you find this project useful, please consider giving it a **⭐ Star**. Feel free to **Fork** the repository, share the tutorials, and contribute improvements.
-
-**Together, we can make AI-assisted academic writing more accessible, reliable, and useful for everyone.**
-
----
-
-This project is under active development. Authors remain responsible for verifying AI-assisted research and writing and following academic integrity, institutional, and publication requirements.
+We update prompts, installation tutorials, and research resources from time to time. **Watch** this repository to receive updates, or give us a **⭐ Star** to show your support. Suggestions are welcome through [Issues](https://github.com/wupojung/AI-Academic-Writing/issues).
