@@ -21,7 +21,7 @@
 
 ### AI 編修與偵測工具的使用界線
 
-[speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw) 與 [academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) 提供編修建議，不是事實查核或學術倫理認證工具。每項建議均應由作者逐一審閱，確認未改變原意、數據、公式、引用與證據強度。[GPTZero](https://gptzero.me/) 的偵測結果僅供參考，可能誤判；不得以分數單獨判定作者身分、學術違規或投稿合規，也不應以降低偵測分數為改稿目標。使用前須確認資料上傳權限與隱私政策。
+AI 編修建議不能取代事實查核。作者應逐一確認原意、數據、公式、引用與證據強度。AI 偵測結果可能誤判，不得單憑分數判定作者身分、學術違規或投稿合規，也不應以降低偵測分數為改稿目標。使用前須確認資料上傳權限與隱私政策。
 
 **投稿前請問自己：我是否讀過、理解、查證並能為每一項研究主張負責？**
 
@@ -35,6 +35,16 @@
 |---|---|
 | [Overleaf Web MCP](tutorials/overleaf-mcp/README.zh-TW.md) | AI Agent 與 Overleaf 的安裝及使用教學。 |
 | [Agent 安裝指引](AGENTS.md) | 交由 AI Agent 協助安裝工具。 |
+
+## Resources｜參考資源
+
+第三方參考資源，供讀者自行探索與評估，目前尚未提供教學及完成驗證。
+
+| 資源 | 用途 |
+|---|---|
+| [speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw) | 繁體中文與台灣用語編修。 |
+| [academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) | 英文学術寫作編修。 |
+| [GPTZero](https://gptzero.me/) | AI 文字偵測，結果僅供參考。 |
 
 ## 歡迎關注與交流
 
