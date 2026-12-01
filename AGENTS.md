@@ -12,7 +12,7 @@ When a user requests a tool, select its entry below, read the linked lesson-spec
 
 **Purpose:** Install and configure the third-party `overleaf-web-mcp` server so compatible AI agents and IDEs can access the user's Overleaf projects. It supports project inspection, LaTeX file operations, compilation, and planned synchronization between local manuscript folders and Overleaf.
 
-**What the installer does:** Detects the operating system and existing dependencies, installs the required MCP package when necessary, guides the user to run interactive sign-in manually in an external terminal, asks which installed AI clients to connect, configures those clients, and runs read-only connection checks. Local manuscript synchronization is optional and requires explicit user approval.
+**What the installer does:** Detects the operating system and existing dependencies, installs the required MCP package when necessary, requires the user to run interactive sign-in manually in an external CMD, PowerShell, or Terminal (agents must never launch login), asks which installed AI clients to connect, configures those clients, and runs read-only connection checks. Local manuscript synchronization is optional and requires explicit user approval.
 
 **Use when the user asks to:** Install Overleaf MCP, connect an AI agent to Overleaf, or configure Overleaf integration for Codex, Claude Code, Antigravity, or another compatible MCP client.
 
