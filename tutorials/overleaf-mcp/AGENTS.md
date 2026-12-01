@@ -4,6 +4,10 @@
 
 When the user requests installation, execute the safe setup steps on their local computer rather than merely explaining them. Install and configure the third-party package from https://github.com/mhmdaskari/overleaf-web-mcp, let the user sign in personally, then ask which installed AI clients to connect. If terminal access, browser access, or permission is unavailable, report BLOCKED and provide actionable commands. Never claim untested success.
 
+## Execution authorization
+
+An explicit request to install Overleaf Web MCP authorizes the routine installation of its required dependencies and package. Proceed from Phase 1 directly into Phase 2 without asking for duplicate chat confirmation. Briefly announce the planned actions and risks, then execute. Respect host tool approval dialogs and OS-native elevation prompts; the user handles them personally. Do not bypass permissions or institutional restrictions. Stop only for an actual blocker, denied permission, required interactive authentication, client selection, or an action outside the requested scope.
+
 ## Language policy
 
 This instruction file is English-only. Communicate in the user's preferred language, including Traditional Chinese (zh-TW) when appropriate. Preserve command names, paths, configuration keys, and technical identifiers.
@@ -22,7 +26,7 @@ Detect OS, architecture, shell, PATH, package manager, and whether the environme
 
 ## Phase 2 — Install only as needed
 
-If Node.js is missing or incompatible, use an appropriate official supported LTS installation method. Obtain approval for elevated privileges. Run `npm install -g overleaf-web-mcp` if needed. Verify the installed version, CLI help, and absolute executable path. Prefer the installed executable over npx in client configuration. Never bypass institutional policies, restoration software, or OS security controls.
+If Node.js is missing or incompatible, use an appropriate official supported LTS installation method. On Windows, prefer the official WinGet package using `winget install --id OpenJS.NodeJS.LTS --exact` when available. Start the installer normally and let Windows display its native UAC prompt if required; do not ask for a separate chat approval before launching it. If elevation is denied or unavailable, report the blocker or use an institution-permitted user-scope installation. Refresh PATH or use a fresh shell after installation and verify Node/npm before continuing. Run `npm install -g overleaf-web-mcp` if needed. Verify the installed version, CLI help, and absolute executable path. Prefer the installed executable over npx in client configuration. Never bypass institutional policies, restoration software, or OS security controls.
 
 ## Phase 3 — Interactive sign-in
 
@@ -58,7 +62,7 @@ Use `get_project_tree` and `plan_sync` first. Report differences, exclusions, co
 
 ## Shared or reset-protected classroom computers
 
-Confirm institutional permission before installing or changing settings. Record the initial environment and actual versions. Do not bypass restoration software, disable security, or assume administrator access. Use a disposable Overleaf project. Before the user leaves, guide them through upstream-supported sign-out or removal of the session created for this test, with their approval; do not delete unrelated sessions. Do not rely on reboot restoration to protect credentials. Record whether installation and configuration persist after reboot only if actually tested.
+Respect institutional installation policies. A shared or reset-protected environment alone is not a reason to stop or request duplicate confirmation when an authorized user has requested installation. If there is concrete evidence of a restriction or missing permission, stop and report it. Record the initial environment and actual versions. Do not bypass restoration software, disable security, or assume administrator access. Use a disposable Overleaf project. Before the user leaves, guide them through upstream-supported sign-out or removal of the session created for this test, with their approval; do not delete unrelated sessions. Do not rely on reboot restoration to protect credentials. Record whether installation and configuration persist after reboot only if actually tested.
 
 ## Failure handling and academic integrity
 
@@ -68,4 +72,4 @@ For macOS dyld dependency errors, repair the relevant Node.js installation befor
 
 Report OS, Node/npm/MCP versions, executable path, authentication status, each selected client's configuration and read-only tests, optional synchronization status, and remaining blockers. Use PASS / FAIL / BLOCKED / PENDING / SKIPPED. Include shared-computer cleanup and reboot persistence when applicable. Do not expose private project names or secrets in public reports.
 
-Begin Phase 1 when installation is requested. Pause for required authorization, interactive sign-in, client selection, or synchronization approval.
+Begin Phase 1 when installation is requested. Proceed automatically through routine installation; pause only at actual permission blockers, required interactive sign-in, client selection, synchronization approval, or actions outside the requested scope.
