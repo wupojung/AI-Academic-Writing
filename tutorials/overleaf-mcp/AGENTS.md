@@ -18,7 +18,7 @@ This is an independent integration of the third-party `mhmdaskari/overleaf-web-m
 
 ## Phase 1 — Detect the OS and verify prerequisites
 
-Identify OS, architecture, shell, account permissions, and whether the computer is shared or reset-protected. Check existing software first and reuse compatible installations.
+Identify OS, architecture, shell, current AI client using available runtime context, account permissions, and whether the computer is shared or reset-protected. Check existing software first and reuse compatible installations.
 
 ### Windows shell selection (mandatory)
 
@@ -110,6 +110,8 @@ Detect the current AI client during Phase 1 using available IDE/runtime context;
 > Classroom testing found that Antigravity's agent-launched login did not reliably display the interactive browser and could leave a stale browser-profile lock after cancellation.
 >
 > On Windows, open a separate PowerShell or Command Prompt (CMD) window yourself, outside Antigravity IDE. Run `npx.cmd overleaf-web-mcp login`, sign in using your Overleaf email and password, and tell the agent when you have finished. If you do not know your Overleaf password, reset it at https://www.overleaf.com/user/password/reset.
+>
+> Alternatively, fully restart Antigravity after installation and personally type the command in its visible integrated terminal. If this fails, use an external terminal.
 >
 > On macOS/Linux, open an external Terminal yourself and run `npx overleaf-web-mcp login`.
 
