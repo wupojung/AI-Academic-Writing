@@ -4,7 +4,7 @@
 
 > **Goal:** Install Node.js and Overleaf Web MCP on Windows, macOS, or Linux, connect an AI client such as Codex, Claude Code, or Antigravity, and verify read-only access before deciding whether to synchronize a local LaTeX project.
 
-**Agent-assisted setup:** Give this lesson's [AGENTS.md](AGENTS.md) to an AI agent with local terminal access. Ask it to install Overleaf MCP, open the browser for you to sign in personally, and then ask which AI clients to configure.
+**Agent-assisted setup:** Give this lesson's [AGENTS.md](AGENTS.md) to an AI agent with local terminal access. Ask it to install Overleaf MCP, guide you to run sign-in manually in an external terminal, and then ask which AI clients to configure.
 
 ## 1. Understanding MCP and the upstream tool
 
@@ -84,13 +84,15 @@ Use the actual executable path in client configuration. On Apple Silicon it migh
 
 ## 4. Sign in through the browser
 
-**Windows (PowerShell / CMD)**
+**Windows (Command Prompt, user-operated)**
+
+Press `Win + R`, type `cmd`, and press Enter. Run the following command yourself under your normal OS account. Do not let the agent launch login in a background task.
 
 ```powershell
 npx.cmd overleaf-web-mcp login
 ```
 
-**macOS / Linux**
+**macOS / Linux (open Terminal yourself)**
 
 ```sh
 npx overleaf-web-mcp login
@@ -105,7 +107,7 @@ npx.cmd overleaf-web-mcp call auth_status
 npx.cmd overleaf-web-mcp projects list
 ```
 
-On macOS/Linux omit .cmd. Require valid authentication and a project list consistent with the expected account. A running background task does not establish browser visibility or successful login. If the agent cannot open a visible browser, cancel its own login task and run the login command in an external interactive terminal under the same OS account. For sign_in_in_progress, finish or close the existing sign-in window before retrying.
+On macOS/Linux omit .cmd. Require valid authentication and a project list consistent with the expected account. A running background task does not establish browser visibility or successful login. The agent must not launch login itself. Notify it after manual sign-in so it can verify authentication. Classroom testing confirmed manual browser launch, but completed authentication remains unverified. For sign_in_in_progress, finish or close the existing sign-in window before retrying.
 
 Complete email/password, SSO, or MFA yourself in the dedicated browser window. Never send credentials, cookies, or session data to an AI chat.
 
@@ -120,6 +122,10 @@ On an institutional/managed Overleaf account, password login may be unavailable;
 Never type passwords into an AI chat, save them in a GitHub repository, or bypass Google/browser security warnings. On shared or reset-protected machines, clean up the MCP session using the upstream-supported procedure before leaving.
 
 Your everyday browser session may differ from the MCP session. The upstream documentation notes that sessions may expire after inactivity. If you encounter `AUTH_EXPIRED`, repeat login, restart the MCP client, and verify access.
+
+### Stale login lock (Windows)
+
+If `sign_in_in_progress` persists after cancellation, inspect `%APPDATA%\overleaf-web-mcp\chrome-profile.lock` and associated Node/Chrome processes. Only after confirming no process uses the profile and the lock is stale, obtain user approval to rename the lock directory to a unique backup name. Do not delete `chrome-profile` or terminate unrelated processes.
 
 ## 5. Choose AI clients to connect
 
