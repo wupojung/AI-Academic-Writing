@@ -25,11 +25,14 @@ Educational resources for teachers, students, and researchers using AI to suppor
 
 **Before submission, ask yourself: Have I read, understood, verified, and taken responsibility for every research claim?**
 
-## Learning resources
+## Prompts
 
-| Resource | Description |
+[Academic Research Prompt Library](prompts/README.md): Copy-ready prompts for research and academic writing.
+
+## Tutorials
+
+| Tutorial | Description |
 |---|---|
-| [Academic Research Prompt Library](prompts/README.md) | Copy-ready prompts for research and academic writing. |
 | [Overleaf Web MCP](tutorials/overleaf-mcp/README.md) | Installation and usage tutorial for connecting AI agents to Overleaf. |
 | [Agent installation guide](AGENTS.md) | Instructions for agent-assisted tool installation. |
 
