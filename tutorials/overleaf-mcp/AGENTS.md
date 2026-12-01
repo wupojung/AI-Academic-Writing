@@ -20,6 +20,10 @@ This instruction file is English-only. Communicate in the user's preferred langu
 - This is an unofficial client using private Overleaf APIs; explain compatibility, terms-of-service, and account risks. Keep request volume low.
 - Do not modify unrelated repositories, private manuscripts, or background services without separate authorization.
 
+## Windows shell compatibility
+
+On Windows use `npm.cmd`, `npx.cmd`, and the installed `overleaf-web-mcp.cmd` shim rather than bare npm/npx commands in PowerShell. Use `node -v`, `npm.cmd -v`, `npx.cmd -v`, `npm.cmd view overleaf-web-mcp name version repository.url`, and `npm.cmd install -g overleaf-web-mcp` as applicable. Locate shims with where.exe and refresh PATH after installation. Do not change PowerShell Execution Policy. If institutional policy prohibits execution, stop. On macOS/Linux use ordinary npm/npx commands. Verify package provenance before using npx.
+
 ## Phase 1 — Inspect the environment
 
 Detect OS, architecture, shell, PATH, package manager, and whether the environment is shared or reset-protected. Check `node -v`, `npm -v`, and `overleaf-web-mcp --help` if available. Locate actual executables with `command -v` or Windows `where.exe`. Verify package provenance with `npm view overleaf-web-mcp name version repository.url`. Stop if provenance cannot be established. Reuse working installations; do not remove or reinstall unrelated software.
@@ -30,11 +34,11 @@ If Node.js is missing or incompatible, use an appropriate official supported LTS
 
 ## Phase 3 — Interactive sign-in
 
-Run `overleaf-web-mcp login` in the user's interactive desktop session. Stop at the authentication boundary: the user must enter credentials, SSO, and MFA personally in the browser. Never request, read, print, or transmit passwords, cookies, or session secrets.
+First check whether a valid session already exists. If login is needed, use `npx.cmd overleaf-web-mcp login` on Windows and `npx overleaf-web-mcp login` on macOS/Linux, in the user's interactive desktop session. Ask the user to confirm the browser is actually visible; a running task or PID is not evidence of a visible browser. If the agent cannot launch a visible window, cancel its own login task and give the user the same command to run in an external interactive terminal under the same OS account. Do not launch overlapping login attempts. If the error reason is `sign_in_in_progress`, finish or close the existing sign-in window first; if stuck, identify and stop only the specific login process created for this task. Do not kill unrelated Node/browser processes or delete session files blindly. Stop at the authentication boundary: the user must enter credentials, SSO, and MFA personally in the browser. Never request, read, print, or transmit passwords, cookies, or session secrets.
 
 **Google OAuth / separate browser profile troubleshooting:** Before launching login, ask whether the user normally signs in with Google. Explain that the MCP login launches a separate browser profile and Google OAuth may fail or behave differently. Recommend an **Overleaf-specific email/password fallback for the same account** when appropriate. Direct the user to the official Overleaf password reset page (`https://www.overleaf.com/user/password/reset`) if they need to set/reset an Overleaf-specific password; this is **not their Google password**, and do not instruct them to change Google credentials or create a new Overleaf account. A managed/institutional account may require SSO instead. Google login is not universally unsupported; upstream documents SSO as part of its browser flow. Never attempt to bypass a browser or identity-provider security check. On success, verify both authentication and the identity/expected projects before any optional synchronization.
 
-Verify authentication using `auth_status` through an available MCP client or the upstream CLI, checking actual supported syntax first. If verification is unavailable, mark PENDING. For `AUTH_EXPIRED`, guide the user through sign-in again; avoid unlimited retries.
+On Windows verify with `npx.cmd overleaf-web-mcp call auth_status` and `npx.cmd overleaf-web-mcp projects list`; on macOS/Linux omit .cmd. Check supported CLI syntax for the installed version. Require a valid session and successful project listing consistent with the user's expected account before declaring LOGIN PASS or entering Phase 4. A missing saved session is not success. If verification is unavailable, mark PENDING; if authentication fails, report the actual error and avoid unlimited retries.
 
 ## Phase 4 — Ask which clients to configure
 
