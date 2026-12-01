@@ -8,19 +8,23 @@
 
 [MCP（Model Context Protocol）](https://modelcontextprotocol.io/)可讓支援 MCP 的 AI Client 呼叫外部工具。這一課使用第三方開源的 [mhmdaskari/overleaf-web-mcp](https://github.com/mhmdaskari/overleaf-web-mcp)（MIT License，**不是 Overleaf 官方 MCP**），它提供登入、讀取專案、編譯、資料夾比對與同步等工具。
 
-實際連線架構：
+實際連線架構（GitHub 支援直接顯示 Mermaid 流程圖）：
 
-```text
-Codex CLI / Claude Code / Antigravity / Cursor ...
-          │   各 Client 自行啟動 stdio 子程序
-          ▼
-本機已安裝的 overleaf-web-mcp serve
-          │   使用當前 OS 使用者的登入工作階段
-          ▼
-Overleaf 線上專案
-          ▲
-本機 manuscript/ ──(規劃與確認後才同步)──┘
+```mermaid
+flowchart TB
+    subgraph PC["使用者電腦（Windows / macOS / Linux）"]
+        A["AI Client<br/>Codex / Claude Code / Antigravity / Cursor"]
+        M["Overleaf Web MCP<br/>overleaf-web-mcp serve"]
+        F["本機 LaTeX 專案資料夾<br/>overleaf/、manuscript/ 或自訂名稱"]
+        A -->|"啟動並透過 stdio 呼叫工具"| M
+        M -.->|"讀取本機檔案、規劃同步"| F
+    end
+    O["Overleaf 線上專案"]
+    M <-->|"使用已登入的工作階段存取專案"| O
+    F -.->|"經由 MCP 比對，確認後才執行同步"| M
 ```
+
+圖中的本機資料夾**不需要固定名稱**；例如 `overleaf/`、`manuscript/`、`paper/` 或其他自訂目錄均可。重要的是設定正確的**本機絕對路徑**與對應的 **Overleaf Project**。虛線表示選用的本機檔案操作與同步規劃，不代表系統會自動監控資料夾或即時同步。
 
 **不需要另開一個 CMD/Terminal 長期執行 `serve`**。登入與維修時才使用終端機；每個 Client 可各自啟動 MCP 程序。這不是單一共用的常駐 HTTP Server。
 
@@ -147,10 +151,10 @@ Windows 可依 IDE 支援方式以 `cmd.exe` 配合 `/c` 呼叫 `overleaf-web-mc
 
 ## 7. 選用：本機論文與 Overleaf 同步
 
-建議專案格式：
+以下是示範專案格式，資料夾名稱可自行決定，例如 `overleaf/`、`manuscript/` 或論文專案名稱：
 
 ```text
-manuscript/
+overleaf/  # 範例名稱，也可以使用 manuscript/、paper/ 或自訂目錄
 ├── main.tex
 ├── references.bib
 ├── sections/
