@@ -33,15 +33,9 @@ The project is in its early stages. Ideas, feedback, and contributions are welco
 
 ## Academic Research Prompt Library
 
-Copy-ready prompts for AI assistants, with no installation required. V0.1 draft, classroom validation pending.
+Copy-ready prompts for academic exploration, paper planning, and critical thinking. No installation required.
 
-**[Full prompt index](prompts/README.md)** · [繁體中文](prompts/README.zh-TW.md)
-
-- P01 — [A2Z — Full paper structure](prompts/a2z/README.md)
-- P02 — [A2F — Abstract](prompts/a2f/README.md)
-- P03 — [5 Cores](prompts/5-cores/README.md)
-- P04 — [3 Trade-offs](prompts/3-trade-offs/README.md)
-- P05 — [10 Deep Questions](prompts/10-deep-questions/README.md)
+**[Browse the Prompt Library →](prompts/README.md)** · [繁體中文](prompts/README.zh-TW.md)
 
 ## Featured tools
 
