@@ -2,13 +2,7 @@
 
 [English](README.md) | **繁體中文**
 
-**AI 輔助學術寫作｜開源教材與工具收錄**
-
-這是一個持續整理中的開源教材專案，希望讓教師、研究生與學生更容易使用 AI 工具輔助學術研究與論文寫作。
-
-我們會逐步收錄實用的開源工具、MCP（Model Context Protocol）、Agent Skills 與研究工作流程，並將其整理成容易閱讀的繁體中文教材，以及可交給 AI Agent 執行的安裝指引。
-
-專案目前仍在起步階段，歡迎一起參與、提出建議與交流使用經驗。
+提供教師、學生與研究者使用的 AI 輔助學術研究與論文寫作教材。
 
 ## 學術倫理與負責任的 AI 使用
 
@@ -31,54 +25,14 @@
 
 **投稿前請問自己：我是否讀過、理解、查證並能為每一項研究主張負責？**
 
-## 學術研究提示詞庫
+## 教學資源
 
-提供研究探索、論文規劃與批判性思考的可複製提示詞，不需安裝任何工具。
+| 資源 | 說明 |
+|---|---|
+| [學術研究提示詞庫](prompts/README.zh-TW.md) | 可直接複製使用的研究與寫作提示詞。 |
+| [Overleaf Web MCP](tutorials/overleaf-mcp/README.zh-TW.md) | AI Agent 與 Overleaf 的安裝及使用教學。 |
+| [Agent 安裝指引](AGENTS.md) | 交由 AI Agent 協助安裝工具。 |
 
-**[瀏覽完整提示詞庫 →](prompts/README.zh-TW.md)** · [English](prompts/README.md)
+## 歡迎關注與交流
 
-## 已收錄工具
-
-**[Overleaf Web MCP — 安裝與使用教學](tutorials/overleaf-mcp/README.zh-TW.md)**  
-讓 AI 助理連動 Overleaf，協助 LaTeX 論文寫作。[English](tutorials/overleaf-mcp/README.md) · [HackMD 圖解教學](https://hackmd.io/@wupojung/Overleaf-Web-MCP)
-
-## 後續規劃
-
-未來希望逐步補充更多與學術研究相關的實用工具，例如：
-
-- LaTeX 論文撰寫、編譯與投稿格式整理。
-- Zotero、GitHub 等研究資料與版本管理工具。
-- 學術寫作、語言風格、文獻回顧與引用查核的 Agent Skills。
-- 多個 AI Agent 協作的可重現研究流程。
-
-這些都是待發展方向，並非目前已經完成的功能。我們會優先收錄有實際用途、來源明確且能逐步驗證的工具。
-
-## 後續教材候選：寫作與 AI 偵測（尚未實作）
-
-以下為第三方教學參考資源，**不屬於已完成的 Overleaf Web MCP Lesson 01**，目前僅完成來源及功能初步查核，尚未安裝或完成課堂驗證。
-
-- **[speak-human-tw／說人話](https://github.com/Raymondhou0917/speak-human-tw)**：繁體中文與台灣用語的寫作風格檢查 Agent Skill；適合中文稿件潤飾。
-- **[academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer)**：學術英文論文與研究計畫的編修 Agent Skill，強調保護數據、引用及主張與證據的對應關係。
-- **[GPTZero](https://gptzero.me/)**：第三方 AI 文字來源偵測服務，適合作為批判性評估及教學比較工具，**偵測分數不可單獨作為學生違規或作者身分的證據**。
-
-前兩者是寫作編修 Skills，GPTZero 則是雲端偵測服務，並非 MCP 或寫作 Skill。教學時應以「改善清晰度、保存研究證據及遵守 AI 使用揭露規範」為目標，不以規避偵測為目的。上傳未公開手稿或學生作業至第三方網站前，先確認授權、機構政策與資料隱私；GPTZero 的網頁掃描會保存提交內容供歷史紀錄使用，使用者須確認其隱私政策與刪除方式。
-
-## 歡迎提供想法與貢獻！
-
-**這個專案不希望只是一份單向的安裝說明，而是讓教師、學生與開發者一起累積的學術工具教材。**
-
-如果你有好用的 GitHub 開源工具、MCP、Agent Skill，或是在使用 AI 協助研究與論文寫作時碰到問題，都非常歡迎提出。
-
-我們尤其希望收到：值得收錄的工具推薦、實際使用心得、Windows/macOS 安裝經驗、教材錯誤回報，以及對未來教學主題的建議。
-
-你可以透過 GitHub **[Issues](https://github.com/wupojung/AI-Academic-Writing/issues)** 分享想法或提出問題；如果願意協助改進教材，也歡迎提交 **[Pull Request](https://github.com/wupojung/AI-Academic-Writing/pulls)**。
-
-提出工具建議時，若能附上原始 GitHub 網址、主要用途、適用情境及你自己的測試經驗，會更方便大家一起評估。
-
-如果你覺得這個專案有幫助，歡迎給我們一顆 ⭐ Star，也歡迎 Fork 專案、分享教材並參與改進。
-
-**歡迎一起把 AI 學術寫作的工具與知識，整理成每個人都能學習與使用的資源。**
-
----
-
-本專案以英文為主，並提供完整繁體中文教材，持續更新中。所有 AI 輔助的研究與寫作內容仍應由使用者自行核對，遵守學術倫理及所屬機構、期刊的相關規範。
+我們將不定期更新提示詞、安裝教學及研究資源。歡迎 **Watch** 專案接收更新通知，或給我們一顆 **⭐ Star** 支持。也歡迎透過 [Issues](https://github.com/wupojung/AI-Academic-Writing/issues) 提供建議。
