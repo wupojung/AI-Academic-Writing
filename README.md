@@ -10,9 +10,9 @@
 
 ### 想讓 AI Agent 幫你安裝（懶人模式）
 
-1. 先開啟 [AGENTS.md](AGENTS.md)。
-2. 將本 Repository 網址或 `AGENTS.md` 交給具備終端機操作能力的 AI Agent（如 Codex CLI、Claude Code、Antigravity）。
-3. 告訴它：「**請閱讀 AGENTS.md，依照第一課的規範安裝 Overleaf Web MCP。登入時讓我在瀏覽器自行輸入帳號密碼；完成後再問我希望連動哪些 AI 工具。**」
+1. 先開啟 **[第一課專用 AGENTS.md](tutorials/overleaf-mcp/AGENTS.md)**。
+2. 將第一課的 `AGENTS.md` 連結交給具備終端機操作能力的 AI Agent（如 Codex CLI、Claude Code、Antigravity）。
+3. 告訴它：「**請閱讀 tutorials/overleaf-mcp/AGENTS.md，依照規範安裝 Overleaf Web MCP。登入時讓我在瀏覽器自行輸入帳號密碼；完成後再問我希望連動哪些 AI 工具。**」
 4. Agent 應先檢查環境，再安裝、啟動瀏覽器登入、詢問要設定的客戶端，最後進行唯讀驗證；不會在未經確認時同步或改寫論文。
 
 > 注意：Markdown 本身不會自動執行。Agent 必須能使用本機終端機、具有安裝權限，且你仍須親自完成帳號登入與必要的授權。
@@ -49,10 +49,11 @@
 ```text
 AI-Academic-Writing/
 ├── README.md                         # 教材首頁
-├── AGENTS.md                         # 給 AI Agent 的安裝與安全操作規格
+├── AGENTS.md                         # Agent 課程索引
 └── tutorials/
     └── overleaf-mcp/
-        └── README.md                 # 第一課：供人閱讀的逐步教學
+        ├── README.md                 # 第一課：供人閱讀的逐步教學
+        └── AGENTS.md                 # 第一課：給 AI 的自動安裝指令
 ```
 
 ## 來源與致謝
