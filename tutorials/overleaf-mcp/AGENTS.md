@@ -101,6 +101,20 @@ On macOS, repair preexisting Node/Homebrew `dyld` dependency problems before ret
 
 ## Phase 3 — Mandatory human-operated login
 
+### Antigravity IDE — mandatory client-specific warning
+
+Detect the current AI client during Phase 1 using available IDE/runtime context; do not guess from installed applications alone. If the current client is Antigravity IDE, display the following prominent warning in the user's preferred language before any login instructions:
+
+> **WARNING — ANTIGRAVITY IDE LOGIN ISSUE**
+>
+> Classroom testing found that Antigravity's agent-launched login did not reliably display the interactive browser and could leave a stale browser-profile lock after cancellation.
+>
+> On Windows, open a separate PowerShell or Command Prompt (CMD) window yourself, outside Antigravity IDE. Run `npx.cmd overleaf-web-mcp login`, sign in using your Overleaf email and password, and tell the agent when you have finished. If you do not know your Overleaf password, reset it at https://www.overleaf.com/user/password/reset.
+>
+> On macOS/Linux, open an external Terminal yourself and run `npx overleaf-web-mcp login`.
+
+For Antigravity, never use its integrated terminal, agent shell tools, background tasks, or GUI launch helpers to initiate login, even after lock recovery. Wait for the user's completion report and then perform Phase 4. This observed issue is specific to the tested Antigravity environment; do not claim that all IDEs have the same defect. The general human-operated login rule below remains applicable to all clients.
+
 > **WARNING — USER ACTION REQUIRED. DO NOT RUN LOGIN FROM THE AGENT.**
 >
 > The user must open a **separate, visible** Windows **Command Prompt (CMD)** or **PowerShell** window, under the **same Windows account**, and personally execute the following Windows-compatible default:
