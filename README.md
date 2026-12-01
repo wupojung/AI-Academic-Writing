@@ -46,6 +46,16 @@ We plan to add more tools and educational resources covering:
 
 These are planned topics, not completed features. We prioritize practical tools with identifiable sources and verifiable behavior.
 
+## Proposed teaching resources: writing and AI detection (not yet implemented)
+
+These are third-party references for a possible future lesson. They are **not part of the completed Overleaf Web MCP Lesson 01**, and have not been installed or validated in our classroom.
+
+- **[speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw)**: Traditional Chinese/Taiwanese usage and natural-prose editing Agent Skill.
+- **[academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer)**: Academic English editing Agent Skill emphasizing preservation of numbers, citations, and evidence-calibrated claims.
+- **[GPTZero](https://gptzero.me/)**: Third-party AI-text detection service for critical classroom evaluation. **Do not treat its score alone as proof of student misconduct or authorship.**
+
+The first two are editorial Skills; GPTZero is an online detection service, not an MCP server or writing Skill. Use them to teach clear writing, accurate evidence, and responsible AI-use disclosure—not detector evasion. Before submitting unpublished manuscripts or student work to any third party, review permissions, institutional requirements, and privacy terms. GPTZero states that web-scanned text is stored in scan history, with deletion controls.
+
 ## Ideas and contributions welcome!
 
 We hope to build a shared educational resource with teachers, students, researchers, and developers.
