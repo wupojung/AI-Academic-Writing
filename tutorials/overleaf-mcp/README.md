@@ -2,6 +2,8 @@
 
 **English** | [繁體中文](README.zh-TW.md)
 
+**Step-by-step installation guide (HackMD, Traditional Chinese):** [Overleaf Web MCP illustrated tutorial](https://hackmd.io/@wupojung/Overleaf-Web-MCP)
+
 > **Goal:** Install Node.js and Overleaf Web MCP on Windows, macOS, or Linux, connect an AI client such as Codex, Claude Code, or Antigravity, and verify read-only access before deciding whether to synchronize a local LaTeX project.
 
 **Agent-assisted setup:** Give this lesson's [AGENTS.md](AGENTS.md) to an AI agent with local terminal access. Ask it to install Overleaf MCP, guide you to run sign-in manually in an external terminal, and then ask which AI clients to configure.
