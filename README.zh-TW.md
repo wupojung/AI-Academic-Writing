@@ -23,6 +23,8 @@
 - **[繁體中文安裝教學](tutorials/overleaf-mcp/README.zh-TW.md)**：給想自行了解與操作的讀者。
 - **[Agent 自動安裝 AGENTS.md](tutorials/overleaf-mcp/AGENTS.md)**：交給具備本機操作能力的 AI Agent，依步驟協助安裝、引導本人登入，並詢問要連動哪些 IDE 或 CLI。
 
+- **[HackMD 圖解實作教學](https://hackmd.io/@wupojung/Overleaf-Web-MCP)**：課堂操作步驟與截圖。
+
 > 本專案僅提供獨立教材與整合指引，不是上述工具的開發者或官方代表。第三方 MCP 的相容性、帳號安全與服務條款風險，請先閱讀原作者說明。安裝與登入仍需使用者自行授權。
 
 ## 後續規劃
@@ -44,7 +46,7 @@
 
 我們尤其希望收到：值得收錄的工具推薦、實際使用心得、Windows/macOS 安裝經驗、教材錯誤回報，以及對未來教學主題的建議。
 
-你可以透過 GitHub **[Issues](../../issues)** 分享想法或提出問題；如果願意協助改進教材，也歡迎提交 **[Pull Request](../../pulls)**。
+你可以透過 GitHub **[Issues](https://github.com/wupojung/AI-Academic-Writing/issues)** 分享想法或提出問題；如果願意協助改進教材，也歡迎提交 **[Pull Request](https://github.com/wupojung/AI-Academic-Writing/pulls)**。
 
 提出工具建議時，若能附上原始 GitHub 網址、主要用途、適用情境及你自己的測試經驗，會更方便大家一起評估。
 
