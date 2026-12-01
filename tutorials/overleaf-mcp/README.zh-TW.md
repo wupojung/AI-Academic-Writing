@@ -4,7 +4,7 @@
 
 > **目標：** 在 Windows / macOS / Linux 安裝 Node.js 與 Overleaf Web MCP，讓 Codex、Claude Code、Antigravity 等 AI Agent 連接 Overleaf；完成唯讀驗證後，再決定是否同步本機 LaTeX 專案。
 
-**懶人模式：** 不想自己執行指令？將 [本課專用 AGENTS.md](AGENTS.md) 交給可操作終端機的 AI Agent，說：「請依照 tutorials/overleaf-mcp/AGENTS.md 幫我安裝 Overleaf MCP；登入時開啟瀏覽器讓我自己輸入帳密，完成後問我要連動哪些 AI 工具。」
+**懶人模式：** 不想自己執行指令？將 [本課專用 AGENTS.md](AGENTS.md) 交給可操作終端機的 AI Agent，說：「請依照 tutorials/overleaf-mcp/AGENTS.md 幫我安裝 Overleaf MCP；登入時引導我在外部命令提示字元或終端機手動執行登入，完成後問我要連動哪些 AI 工具。」
 
 ## 1. 先認識 MCP 與工具來源
 
@@ -86,13 +86,15 @@ command -v node
 
 ## 4. 開啟瀏覽器登入 Overleaf
 
-**Windows（PowerShell / CMD）**
+**Windows（命令提示字元 CMD，使用者手動操作）**
+
+按 `Win + R`，輸入 `cmd` 並按 Enter。使用一般使用者身分執行下列指令，不要讓 Agent 在背景執行登入。
 
 ```powershell
 npx.cmd overleaf-web-mcp login
 ```
 
-**macOS / Linux**
+**macOS / Linux（自行開啟 Terminal）**
 
 ```sh
 npx overleaf-web-mcp login
@@ -107,7 +109,7 @@ npx.cmd overleaf-web-mcp call auth_status
 npx.cmd overleaf-web-mcp projects list
 ```
 
-macOS/Linux 使用相同指令但省略 .cmd。必須確認認證有效且專案清單符合預期帳號。背景任務執行中不代表瀏覽器可見或登入成功。如果 Agent 無法開啟可見視窗，先停止本次登入任務，再由使用者在外部終端機以同一 OS 帳號執行登入命令。遇到 sign_in_in_progress 時先完成或關閉既有登入視窗，不要重複啟動。
+macOS/Linux 使用相同指令但省略 .cmd。必須確認認證有效且專案清單符合預期帳號。背景任務執行中不代表瀏覽器可見或登入成功。Agent 不得自行啟動登入；使用者完成手動登入後通知 Agent 繼續驗證。教室實測手動開啟瀏覽器成功，但完整認證尚待驗證。遇到 sign_in_in_progress 時先完成或關閉既有登入視窗，不要重複啟動。
 
 程式會開啟專用瀏覽器視窗。請**本人**完成電子郵件／密碼登入、SSO 或 MFA（依帳號設定）。不要把密碼輸入聊天視窗，也不要將 Session/Cookie 分享給任何人。
 
@@ -122,6 +124,10 @@ macOS/Linux 使用相同指令但省略 .cmd。必須確認認證有效且專案
 登入後務必執行 `auth_status` 與 `list_projects`，確認看得到**原本帳號的專案**；如果專案不見或清單異常，先核對登入的是不是同一個帳號，**不要急著進行同步**。不要將密碼提供給 AI Agent，也不要繞過 Google 的瀏覽器安全警示。公用／還原電腦使用結束後，應依上游支援的方式清除這次 MCP 登入工作階段。
 
 登入成功後，瀏覽器的日常登入狀態不一定等同於 MCP 的專用 Session。原作者文件說明 Session 可能因閒置而過期，需要重新登入。若收到 `AUTH_EXPIRED`，重新執行上面的 `login`，再重啟 MCP Client 並驗證。
+
+### 殘留登入鎖（Windows）
+
+若停止登入後仍出現 `sign_in_in_progress`，檢查 `%APPDATA%\overleaf-web-mcp\chrome-profile.lock` 及相關 Node/Chrome 程序。只有確認沒有程序使用該 profile 且鎖已殘留，才在使用者同意後將 lock 資料夾重新命名為不重複的備份名稱。不要刪除 `chrome-profile` 或關閉無關程序。
 
 ## 5. 選擇要連動的 AI 工具
 
