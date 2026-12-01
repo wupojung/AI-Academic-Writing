@@ -90,6 +90,16 @@ overleaf-web-mcp login
 
 Complete email/password, SSO, or MFA yourself in the dedicated browser window. Never send credentials, cookies, or session data to an AI chat.
 
+### Recommended for classroom tests: use an Overleaf-specific password
+
+**If you usually select “Log in with Google,” prepare an email/password fallback before running the MCP login.** The browser launched by `overleaf-web-mcp login` uses a separate browser profile, so Google OAuth or SSO may behave differently from your everyday browser. During classroom testing, Google sign-in has sometimes failed to establish a usable session; this is an observed compatibility issue, **not proof that Google login is universally unsupported**. The upstream project documents normal browser-based login including SSO.
+
+To prepare the fallback: sign in to your **existing** Overleaf account via your normal browser; check its account settings and primary email; if needed, use Overleaf's official [password reset form](https://www.overleaf.com/user/password/reset) to **set or reset the password for the same account**. Then use your primary Overleaf email and that **Overleaf-specific password** in the MCP-opened login browser. Do **not** change your Google Account password or create a separate Overleaf account merely to fix this.
+
+On an institutional/managed Overleaf account, password login may be unavailable; follow the institution's supported sign-in flow or ask its administrator. After signing in, explicitly verify `auth_status` and `list_projects`. If the project list is missing or unexpectedly different, check that you authenticated to the **same account** before attempting any sync.
+
+Never type passwords into an AI chat, save them in a GitHub repository, or bypass Google/browser security warnings. On shared or reset-protected machines, clean up the MCP session using the upstream-supported procedure before leaving.
+
 Your everyday browser session may differ from the MCP session. The upstream documentation notes that sessions may expire after inactivity. If you encounter `AUTH_EXPIRED`, repeat login, restart the MCP client, and verify access.
 
 ## 5. Choose AI clients to connect
