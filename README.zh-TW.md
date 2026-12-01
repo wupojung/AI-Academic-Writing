@@ -25,11 +25,14 @@
 
 **投稿前請問自己：我是否讀過、理解、查證並能為每一項研究主張負責？**
 
-## 教學資源
+## Prompts｜提示詞
 
-| 資源 | 說明 |
+[學術研究提示詞庫](prompts/README.zh-TW.md)：可直接複製使用的研究與寫作提示詞。
+
+## Tutorials｜教學教材
+
+| 教材 | 說明 |
 |---|---|
-| [學術研究提示詞庫](prompts/README.zh-TW.md) | 可直接複製使用的研究與寫作提示詞。 |
 | [Overleaf Web MCP](tutorials/overleaf-mcp/README.zh-TW.md) | AI Agent 與 Overleaf 的安裝及使用教學。 |
 | [Agent 安裝指引](AGENTS.md) | 交由 AI Agent 協助安裝工具。 |
 
