@@ -23,6 +23,8 @@ This third-party open-source project connects MCP-compatible AI agents to Overle
 
 The lesson is available in English and Traditional Chinese.
 
+- **[Illustrated classroom tutorial (HackMD, Traditional Chinese)](https://hackmd.io/@wupojung/Overleaf-Web-MCP)**
+
 > This repository provides independent educational material and integration guidance. It is not affiliated with Overleaf or the featured tool's developers. Review upstream documentation for compatibility, account security, and terms-of-service risks. Installation and sign-in require user authorization.
 
 ## Future directions
