@@ -33,15 +33,9 @@
 
 ## 學術研究提示詞庫
 
-不需安裝，直接複製提示詞至 AI 對話。V0.1 初稿，尚待課堂驗證。
+提供研究探索、論文規劃與批判性思考的可複製提示詞，不需安裝任何工具。
 
-**[完整提示詞索引](prompts/README.zh-TW.md)** · [English](prompts/README.md)
-
-- P01 — [A2Z — 完整論文架構](prompts/a2z/README.zh-TW.md)
-- P02 — [A2F — 學術摘要](prompts/a2f/README.zh-TW.md)
-- P03 — [五大核心思維](prompts/5-cores/README.zh-TW.md)
-- P04 — [三大設計權衡](prompts/3-trade-offs/README.zh-TW.md)
-- P05 — [十大深度測驗](prompts/10-deep-questions/README.zh-TW.md)
+**[瀏覽完整提示詞庫 →](prompts/README.zh-TW.md)** · [English](prompts/README.md)
 
 ## 已收錄工具
 
