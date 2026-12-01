@@ -1,0 +1,209 @@
+# Lesson 01｜Overleaf Web MCP：安裝、登入與 AI Agent 整合 
+
+[English](README.md) | **繁體中文**
+
+> **目標：** 在 Windows / macOS / Linux 安裝 Node.js 與 Overleaf Web MCP，讓 Codex、Claude Code、Antigravity 等 AI Agent 連接 Overleaf；完成唯讀驗證後，再決定是否同步本機 LaTeX 專案。
+
+**懶人模式：** 不想自己執行指令？將 [本課專用 AGENTS.md](AGENTS.md) 交給可操作終端機的 AI Agent，說：「請依照 tutorials/overleaf-mcp/AGENTS.md 幫我安裝 Overleaf MCP；登入時開啟瀏覽器讓我自己輸入帳密，完成後問我要連動哪些 AI 工具。」
+
+## 1. 先認識 MCP 與工具來源
+
+[MCP（Model Context Protocol）](https://modelcontextprotocol.io/)可讓支援 MCP 的 AI Client 呼叫外部工具。這一課使用第三方開源的 [mhmdaskari/overleaf-web-mcp](https://github.com/mhmdaskari/overleaf-web-mcp)（MIT License，**不是 Overleaf 官方 MCP**），它提供登入、讀取專案、編譯、資料夾比對與同步等工具。
+
+實際連線架構（GitHub 支援直接顯示 Mermaid 流程圖）：
+
+```mermaid
+flowchart TB
+    subgraph PC["使用者電腦（Windows / macOS / Linux）"]
+        A["AI Client<br/>Codex / Claude Code / Antigravity / Cursor"]
+        M["Overleaf Web MCP<br/>overleaf-web-mcp serve"]
+        F["本機 LaTeX 專案資料夾<br/>overleaf/、manuscript/ 或自訂名稱"]
+        A -->|"啟動並透過 stdio 呼叫工具"| M
+        M -.->|"讀取本機檔案、規劃同步"| F
+    end
+    O["Overleaf 線上專案"]
+    M <-->|"使用已登入的工作階段存取專案"| O
+    F -.->|"經由 MCP 比對，確認後才執行同步"| M
+```
+
+圖中的本機資料夾**不需要固定名稱**；例如 `overleaf/`、`manuscript/`、`paper/` 或其他自訂目錄均可。重要的是設定正確的**本機絕對路徑**與對應的 **Overleaf Project**。虛線表示選用的本機檔案操作與同步規劃，不代表系統會自動監控資料夾或即時同步。
+
+**不需要另開一個 CMD/Terminal 長期執行 `serve`**。登入與維修時才使用終端機；每個 Client 可各自啟動 MCP 程序。這不是單一共用的常駐 HTTP Server。
+
+> **風險提醒：** 原作者明示工具使用 Overleaf 私有 Web APIs，可能因網站變更失效，且自動化存取可能與服務條款衝突、帶來帳號風險。建議使用測試專案、低頻率操作並持續備份。功能仍受 Overleaf 帳號方案限制。
+
+## 2. 準備環境
+
+需要：可操作的本機電腦、Overleaf 帳號、Chrome/Chromium/Edge/Brave、Node.js 20+（優先使用目前支援的 LTS），以及至少一個支援 stdio MCP 的 AI Client。
+
+檢查 Windows PowerShell、macOS 或 Linux Terminal：
+
+```sh
+node -v
+npm -v
+```
+
+若尚未安裝 Node.js，從 [Node.js 官方網站](https://nodejs.org/)安裝 LTS；Windows 也可依官方說明使用 WinGet，macOS 可透過 Homebrew：
+
+```sh
+brew install node
+```
+
+已能正常執行 `node` / `npm` 的電腦**不需要重新安裝**。如在 macOS 遇到 `dyld: Library not loaded`，應先修復 Homebrew 的 Node.js 動態函式庫相依問題，例如評估 `brew reinstall node`，再繼續安裝。
+
+## 3. 安裝指定的 Overleaf Web MCP
+
+先確認 npm 指向正確上游：
+
+```sh
+npm view overleaf-web-mcp name version repository.url
+```
+
+安裝：
+
+```sh
+npm install -g overleaf-web-mcp
+overleaf-web-mcp --help
+```
+
+找出執行檔路徑：
+
+**Windows CMD / PowerShell**
+
+```powershell
+where.exe overleaf-web-mcp
+where.exe node
+```
+
+**macOS / Linux**
+
+```sh
+command -v overleaf-web-mcp
+command -v node
+```
+
+在後續 IDE 設定中優先使用實際執行檔路徑。例如 Apple Silicon 上可能是 `/opt/homebrew/bin/overleaf-web-mcp`，**但請以自己的查詢結果為準**。全域安裝後不必讓每個 Agent 透過 `npx` 每次重新解析套件；它也不代表每次 `npx` 必然重新下載。
+
+## 4. 開啟瀏覽器登入 Overleaf
+
+```sh
+overleaf-web-mcp login
+```
+
+程式會開啟專用瀏覽器視窗。請**本人**完成電子郵件／密碼登入、SSO 或 MFA（依帳號設定）。不要把密碼輸入聊天視窗，也不要將 Session/Cookie 分享給任何人。
+
+登入成功後，瀏覽器的日常登入狀態不一定等同於 MCP 的專用 Session。原作者文件說明 Session 可能因閒置而過期，需要重新登入。若收到 `AUTH_EXPIRED`，重新執行上面的 `login`，再重啟 MCP Client 並驗證。
+
+## 5. 選擇要連動的 AI 工具
+
+不必每個工具都安裝！只要替已有的 Agent 設定 MCP。
+
+### Codex CLI
+
+macOS / Linux 範例：
+
+```sh
+codex mcp add overleaf -- /opt/homebrew/bin/overleaf-web-mcp serve
+codex mcp list
+```
+
+將 `/opt/homebrew/bin/overleaf-web-mcp` 改為第 3 節查到的路徑。Windows 建議使用 `cmd.exe /c` 呼叫實際 `.cmd` shim（依當前 Codex 版本及路徑處理方式調整）。
+
+### Claude Code
+
+macOS / Linux 範例：
+
+```sh
+claude mcp add --scope user --transport stdio overleaf -- /opt/homebrew/bin/overleaf-web-mcp serve
+claude mcp list
+```
+
+同樣替換成實際的 CLI 路徑。若版本語法不同，請依 [Claude Code 最新 MCP 文件](https://code.claude.com/docs/en/mcp)操作。
+
+### Antigravity IDE（示意）
+
+在 IDE 的 MCP 設定中新增或合併：
+
+```json
+{
+  "mcpServers": {
+    "overleaf": {
+      "command": "/opt/homebrew/bin/overleaf-web-mcp",
+      "args": ["serve"]
+    }
+  }
+}
+```
+
+Windows 可依 IDE 支援方式以 `cmd.exe` 配合 `/c` 呼叫 `overleaf-web-mcp.cmd`。**不要覆蓋既有的 MCP 設定**；重新啟動 IDE 後再測試。
+
+### Cursor、VS Code、Gemini CLI 等
+
+各家支援的 MCP 設定 schema 並不完全相同。請參考該 Client 最新文件與[上游安裝指南](https://mhmdaskari.github.io/overleaf-web-mcp/install/)，設定 stdio `overleaf-web-mcp serve`，避免直接複製不相容的 JSON。
+
+## 6. 唯讀連線測試（必做）
+
+在已經完成連動的 Agent 中輸入：
+
+> 請透過 Overleaf MCP 呼叫 `auth_status`，確認登入有效後再用 `list_projects` 列出我能存取的專案。這次僅做唯讀測試，不要建立、修改、同步或刪除任何專案。
+
+**成功條件：** MCP Client 能啟動工具，`auth_status` 有效，`list_projects` 能正常回傳專案清單（即使清單是空的）。
+
+**`AUTH_EXPIRED`：** 回到第 4 節重新登入。若一個 Client 可連線、其他不行，分別檢查執行檔路徑、使用者身分、登入 Session 及 Client 設定。
+
+## 7. 選用：本機論文與 Overleaf 同步
+
+以下是示範專案格式，資料夾名稱可自行決定，例如 `overleaf/`、`manuscript/` 或論文專案名稱：
+
+```text
+overleaf/  # 範例名稱，也可以使用 manuscript/、paper/ 或自訂目錄
+├── main.tex
+├── references.bib
+├── sections/
+│   ├── 01_introduction.tex
+│   └── 02_methodology.tex
+└── figures/
+```
+
+把本機專案資料夾交給 AI Agent，提供**正確的 Overleaf Project URL**。請 Agent 先使用 `get_project_tree`、`plan_sync` 等唯讀工具顯示雙方差異，再確認哪個方向是主來源、哪些檔案要新增／覆蓋／刪除。上游工具提供 `sync_directory`，但它是**寫入工具**；不應第一次就直接執行。
+
+建議給 Agent 的同步提示詞：
+
+> 請檢查目前本機 LaTeX 專案與我指定的 Overleaf 專案。先讀取遠端檔案樹，再使用 plan_sync 產生差異計畫。不要直接同步、刪除、覆蓋或修改任何檔案。列出差異、衝突、應排除的檔案與備份方案，等我確認後才執行同步；完成後再驗證並編譯。
+
+應排除 `.git/`、憑證、Session、API Keys、編譯暫存檔及不需要的私有研究資料。請勿將老師或同學的手稿誤傳至公開 Repository。
+
+## 8. 常見問題
+
+| 狀況 | 處理方式 |
+| --- | --- |
+| `AUTH_EXPIRED` | 執行 `overleaf-web-mcp login` 重新登入 |
+| 找不到 CLI | 確認全域安裝、PATH、`where.exe` 或 `command -v` |
+| Node.js 報 `dyld` | 先修復 macOS Homebrew Node.js 相依套件 |
+| IDE 找不到 MCP | 確認設定格式、執行檔絕對路徑與 IDE 重啟 |
+| 無法列出專案 | 先跑 `auth_status`；檢查登入與帳號權限 |
+| 首次同步可能覆蓋內容 | 先做 `plan_sync`、備份並取得使用者確認 |
+
+## 9. 課堂建議練習
+
+1. 在本機執行 `node -v`、`npm -v`、`overleaf-web-mcp --help`。
+2. 在瀏覽器登入 Overleaf。
+3. 選擇一套 Agent 完成 MCP 設定。
+4. 執行 `auth_status` 和 `list_projects` 唯讀測試。
+5. **選用**：建立空白測試專案、演練 `plan_sync`，但未經教師確認不得寫入正式論文。
+
+**教室／還原環境：** 先確認學校允許安裝，記錄初始環境與版本；使用測試專案，離開前依上游文件登出或清除本次建立的登入工作階段，不依賴還原軟體保護憑證。重開機後重新檢查安裝與設定是否保留。尚未完成實機驗證。
+
+**完成標準：** 學生能說明 Agent → MCP Server → Overleaf 的連線關係，並實際展示成功的唯讀專案查詢。
+
+---
+
+### 官方與第三方參考
+
+- [Overleaf Web MCP GitHub（原作者）](https://github.com/mhmdaskari/overleaf-web-mcp)
+- [Overleaf Web MCP 安裝文件](https://mhmdaskari.github.io/overleaf-web-mcp/install/)
+- [Overleaf Web MCP 工具說明](https://mhmdaskari.github.io/overleaf-web-mcp/tools/)
+- [Node.js](https://nodejs.org/)
+- [Model Context Protocol](https://modelcontextprotocol.io/)
+
+本教學為教育用途的第三方整合指南。Windows、macOS 以及各 IDE 的版本可能更新，尚未宣稱所有環境均已實機通過。
